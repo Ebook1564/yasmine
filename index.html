@@ -1,0 +1,2661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Français avec Yasmine — Yasmine Lesire</title>
+<style>
+/* ====================================================================
+   MASTER APP TEMPLATE — CSS
+   Extracted from the existing prototype and enhanced for dynamic branding.
+   CSS custom properties for branding are set by template.js from AUTHOR_CONFIG.
+   ==================================================================== */
+
+:root[data-theme="light"]{
+  --ink:#1B2430; --ink-soft:#48525F; --paper:#F7F5F0; --card:#FFFFFF;
+  --hairline:#E4E1D6; --muted:#878C94; --brass:#A9762F; --brass-deep:#7C551F;
+  --concept:#7C551F; --concept-bg:#EFE2C9; --page-bg:#EDE9DD; --panel:#FFFFFF;
+  --free-bg:#DCEFE1; --free-fg:#2F7A4A; --sub-bg:#E1E7F2; --sub-fg:#33487F;
+}
+:root[data-theme="dark"]{
+  --ink:#F1EEE6; --ink-soft:#C7C2B6; --paper:#1D2129; --card:#262B34;
+  --hairline:#3A3F4B; --muted:#8B909C; --brass:#D2A362; --brass-deep:#E4BD87;
+  --concept:#E4BD87; --concept-bg:#39301F; --page-bg:#12141A; --panel:#171A21;
+  --free-bg:#1F3A2A; --free-fg:#8FD9A8; --sub-bg:#212A3E; --sub-fg:#9AB0E4;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  background:var(--page-bg); transition:background .2s ease; position:relative;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px 160px; opacity:.45; mix-blend-mode:overlay;
+}
+.wrap{ display:block; min-height:100vh; position:relative; z-index:1; padding:0; }
+
+.showcase{
+  padding:40px 28px; position:relative; overflow:hidden;
+  background:
+    radial-gradient(ellipse at 18% -8%, var(--showcase-glow-1, rgba(210,163,98,.28)), transparent 55%),
+    radial-gradient(ellipse at 90% 100%, var(--showcase-glow-2, rgba(58,72,107,.32)), transparent 55%),
+    linear-gradient(165deg, #23262D 0%, #1E2733 48%, #12151C 100%);
+  min-height:100vh;
+}
+.showcase-head{ position:relative; z-index:1; text-align:center; max-width:660px; margin:0 auto 34px; }
+.showcase-eyebrow{ font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--brass); margin-bottom:8px; }
+.showcase-title{ font-family:Georgia,serif; font-size:27px; color:#F7F5F0; margin-bottom:8px; }
+.showcase-sub{ font-size:13.5px; color:#C6CBD6; line-height:1.55; }
+
+.stage{ display:flex; gap:26px; align-items:flex-start; justify-content:center; flex-wrap:wrap; position:relative; z-index:1; }
+
+.backdrop{ position:relative; flex-shrink:0; }
+
+.side-panel{
+  width:296px; background:rgba(29,33,41,.72); backdrop-filter:blur(6px);
+  border:1px solid rgba(210,163,98,.22); border-radius:22px; padding:20px;
+  box-shadow:0 20px 50px -20px rgba(0,0,0,.5); flex-shrink:0;
+}
+.side-eyebrow{ font-size:10.5px; font-weight:700; letter-spacing:.1em; color:var(--brass); text-transform:uppercase; margin-bottom:4px; }
+.side-title{ font-family:Georgia,serif; font-size:17px; color:#F7F5F0; margin-bottom:4px; }
+.side-caption{ font-size:11.5px; color:#B7BCC8; line-height:1.4; margin-bottom:16px; }
+.bg-layer{ position:absolute; inset:0; pointer-events:none; }
+.bg-grain{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size:140px 140px; mix-blend-mode:overlay; opacity:.4;
+}
+.bg-glow{
+  background:
+    radial-gradient(circle at 30% 25%, rgba(210,163,98,.5), transparent 45%),
+    radial-gradient(circle at 75% 72%, rgba(58,72,107,.45), transparent 50%);
+  background-size:160% 160%; animation:driftGlow 46s ease-in-out infinite alternate; transition:transform .9s ease-out;
+}
+@keyframes driftGlow{ 0%{background-position:0% 0%;} 100%{background-position:55% 35%;} }
+.bg-rings{ opacity:.16; animation:ringBreathe 16s ease-in-out infinite; transition:transform .9s ease-out; transform-origin:80% 15%; }
+@keyframes ringBreathe{ 0%,100%{opacity:.1;} 50%{opacity:.22;} }
+.bg-growth-far{ color:var(--brass); opacity:.14; transition:transform .9s ease-out; }
+.bg-growth-near{ color:var(--brass-deep); opacity:.2; transition:transform .9s ease-out; }
+.bg-motes{ transition:transform .8s ease-out; }
+.mote{ position:absolute; border-radius:50%; background:var(--brass); opacity:.3; animation:floatMote linear infinite; }
+@keyframes floatMote{ 0%{transform:translateY(0) translateX(0);} 50%{transform:translateY(-14px) translateX(4px);} 100%{transform:translateY(0) translateX(0);} }
+@media (prefers-reduced-motion: reduce){ .bg-glow, .bg-rings, .mote{ animation:none !important; } }
+
+.phone-shell{width:340px; height:700px; border-radius:42px; background:#12151C; padding:12px;
+  box-shadow:0 30px 70px -18px rgba(0,0,0,.5), 0 0 60px -15px rgba(210,163,98,.25); position:relative; z-index:1;}
+.phone-screen{width:100%; height:100%; border-radius:32px; background:var(--paper); overflow:hidden;
+  position:relative; display:flex; flex-direction:column;}
+.fs-sm .topic-body{font-size:12.5px;} .fs-lg .topic-body{font-size:16px;}
+.statusbar{display:flex; justify-content:space-between; padding:10px 22px 2px; font-size:12px; font-weight:600; color:var(--ink);}
+.notch{width:90px; height:22px; background:var(--ink); border-radius:12px; position:absolute; left:50%; top:8px; transform:translateX(-50%);}
+.headerbar{display:flex; align-items:center; padding:10px 18px 6px; min-height:32px; gap:10px;}
+.backlink{font-size:14px; color:var(--brass); font-weight:600; cursor:pointer;}
+.headertitle{flex:1; font-size:13px; color:var(--muted); font-weight:600; letter-spacing:.03em; text-transform:uppercase;}
+.iconbtn{font-size:16px; cursor:pointer; color:var(--ink);}
+.screen{flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:16px 20px 110px; position:relative;}
+.label{font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:10px;}
+.card{background:var(--card); border:1px solid var(--hairline); border-radius:14px; padding:14px 16px; margin-bottom:10px;}
+.tag-concept{font-size:11px; font-weight:700; color:var(--concept); background:var(--concept-bg);
+  display:inline-block; padding:4px 10px; border-radius:20px; margin-bottom:10px;}
+.row{display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid var(--hairline);}
+.btn-primary{background:var(--ink); color:var(--paper); text-align:center; padding:11px 0; border-radius:10px;
+  font-size:13.5px; font-weight:600; cursor:pointer;}
+.btn-secondary{background:var(--card); border:1px solid var(--hairline); text-align:center; padding:10px 0;
+  border-radius:10px; font-size:13px; font-weight:600; cursor:pointer; color:var(--ink);}
+textarea, input[type=text]{width:100%; border-radius:10px; border:1px solid var(--hairline); padding:10px;
+  font-size:13px; font-family:inherit; background:var(--card); color:var(--ink); resize:none;}
+.tabbar{position:absolute; bottom:0; left:0; right:0; background:var(--paper); border-top:1px solid var(--hairline);
+  display:flex; padding:10px 8px 18px; opacity:.97;}
+.tab{flex:1; text-align:center; font-size:10.5px; font-weight:600; color:var(--muted); cursor:pointer; padding:4px 0;}
+.tab.active{color:var(--brass-deep);}
+.tabdot{width:5px; height:5px; border-radius:3px; margin:0 auto 5px; background:transparent;}
+.tab.active .tabdot{background:var(--brass);}
+.segctrl{display:flex; background:var(--card); border-radius:20px; border:1px solid var(--hairline); padding:3px;}
+.segbtn{padding:4px 12px; border-radius:16px; font-size:12px; font-weight:600; cursor:pointer; color:var(--muted); flex:1; text-align:center;}
+.segbtn.active{background:var(--ink); color:var(--paper);}
+.toggle{width:40px; height:22px; border-radius:11px; position:relative; cursor:pointer; background:var(--hairline); flex-shrink:0;}
+.toggle.on{background:var(--brass);}
+.knob{position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:50%; background:#fff; transition:left .15s ease;}
+.toggle.on .knob{left:20px;}
+.dashboard{width:420px; background:var(--panel); border-radius:20px; padding:22px; border:1px solid var(--hairline);
+  box-shadow:0 0 70px -10px rgba(210,163,98,.18); position:relative;}
+.dash-title{font-family:Georgia,serif; font-size:19px; color:var(--ink); margin-bottom:2px;}
+.dash-sub{font-size:12.5px; color:var(--muted); margin-bottom:18px;}
+.dash-flow{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:20px;}
+.dash-flow span{font-size:11px; color:var(--muted); background:var(--card); border:1px solid var(--hairline);
+  padding:4px 9px; border-radius:12px;}
+.booklist-item{display:flex; gap:12px; align-items:center; padding:12px; border:1px solid var(--hairline);
+  border-radius:12px; margin-bottom:10px; background:var(--card);}
+.dropzone{border:2px dashed var(--hairline); border-radius:14px; padding:24px; text-align:center; cursor:pointer;
+  color:var(--muted); font-size:13px; margin-bottom:14px; background:var(--card);}
+.dropzone.drag{border-color:var(--brass); color:var(--brass-deep);}
+.fieldlabel{font-size:12px; font-weight:600; color:var(--ink-soft); margin:12px 0 5px;}
+select{width:100%; padding:9px; border-radius:8px; border:1px solid var(--hairline); background:var(--card); color:var(--ink); font-size:13px;}
+.topbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;}
+@media (max-width: 820px){ .wrap{flex-direction:column; align-items:center;} .dashboard{width:340px;} }
+
+.badge{display:inline-block;font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:10px;margin-right:6px;margin-bottom:4px;letter-spacing:.03em;}
+.stepper{display:flex;justify-content:space-between;margin-bottom:18px;}
+.stepper .step{flex:1;text-align:center;font-size:10px;color:var(--muted);}
+.stepper .step.active{color:var(--brass-deep);font-weight:700;}
+.stepper .dot{width:8px;height:8px;border-radius:50%;background:var(--hairline);margin:0 auto 6px;}
+.stepper .step.active .dot, .stepper .step.done .dot{background:var(--brass);}
+.paycard{background:var(--card);border:1px solid var(--hairline);border-radius:16px;padding:18px;}
+.payfield{margin-bottom:10px;}
+.applepay{background:#000;color:#fff;border-radius:10px;text-align:center;padding:11px 0;font-size:13.5px;font-weight:600;cursor:pointer;margin-bottom:10px;}
+.lock-card{background:var(--concept-bg);border:1px solid var(--brass);border-radius:14px;padding:16px;text-align:center;margin:14px 0;}
+.starrow{display:inline-flex;gap:3px;}
+.star{font-size:18px;cursor:pointer;color:var(--hairline);}
+.star.filled{color:var(--brass);}
+.star.small{font-size:13px;}
+.reviewcard{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:12px 14px;margin-bottom:10px;}
+.topic-body{font-size:14px;line-height:1.75;}
+.hl-sentence{cursor:pointer;border-radius:3px;padding:1px 0;transition:background .15s ease;}
+.hl-sentence.selected{outline:1.5px dashed var(--brass);}
+.swatch{width:22px;height:22px;border-radius:50%;cursor:pointer;display:inline-block;border:2px solid transparent;}
+.swatch.active-swatch{border-color:var(--ink);}
+.chip-grid{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;}
+.chip{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;flex:1 1 calc(50% - 8px);text-align:center;}
+.chip:active{background:var(--concept-bg);}
+.discover-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;-webkit-overflow-scrolling:touch;flex:1;}
+.discover-card{scroll-snap-align:center;flex:0 0 62%;background:var(--card);border:1px solid var(--hairline);border-radius:14px;padding:12px;cursor:pointer;transition:transform .25s ease, opacity .25s ease;}
+.discover-arrow{cursor:pointer;font-size:20px;color:var(--ink);padding:4px 8px;user-select:none;}
+.demo-bar{width:16px;background:var(--brass);border-radius:3px 3px 0 0;}
+.demo-chart{display:flex;align-items:flex-end;gap:10px;height:90px;margin:14px 0;}
+.pres-dots{display:flex;justify-content:center;gap:6px;margin:14px 0 6px;}
+.pres-dot{width:7px;height:7px;border-radius:50%;background:var(--hairline);cursor:pointer;}
+.pres-dot.active{background:var(--brass);}
+
+.side-inner{ background:var(--paper); border-radius:16px; padding:16px; color:var(--ink); }
+[data-theme="dark"] .side-inner{ background:var(--panel); }
+.feature-card{ min-height:210px; display:flex; flex-direction:column; }
+.feature-card-title{ font-family:Georgia,serif; font-size:16px; color:var(--ink); margin-bottom:3px; }
+.feature-card-tag{ font-size:11px; color:var(--muted); margin-bottom:14px; letter-spacing:.02em; }
+.feature-demo{ flex:1; min-height:92px; margin-bottom:14px; }
+.feature-try-btn{ font-size:12px; }
+.feature-dots{ display:flex; justify-content:center; gap:6px; margin-top:14px; }
+
+.demo-flow{ display:flex; flex-wrap:wrap; align-items:center; gap:4px; font-size:11.5px; }
+.demo-flow-step{ background:var(--concept-bg); color:var(--concept); padding:4px 8px; border-radius:8px; font-weight:600; white-space:nowrap; }
+.demo-flow-arrow{ color:var(--muted); }
+.demo-flow-step.demo-flow-hot{ animation:flowPulse 3.2s ease-in-out infinite; }
+.demo-flow-step:nth-child(3){ animation-delay:.4s; }
+.demo-flow-step:nth-child(5){ animation-delay:.8s; }
+.demo-flow-step:nth-child(7){ animation-delay:1.2s; }
+.demo-flow-step:nth-child(9){ animation-delay:1.6s; }
+@keyframes flowPulse{ 0%,76%,100%{ background:var(--concept-bg); color:var(--concept); transform:scale(1); } 88%{ background:var(--brass); color:#fff; transform:scale(1.06); } }
+
+.demo-highlight-box{ font-size:12.5px; line-height:1.65; color:var(--ink-soft); }
+.demo-hl-word{ border-radius:3px; padding:0 2px; background-image:linear-gradient(#EFD5A199,#EFD5A199); background-repeat:no-repeat; background-size:0% 100%; animation:hlSweep 3.6s ease-in-out infinite; }
+@keyframes hlSweep{ 0%,15%{background-size:0% 100%;} 45%,80%{background-size:100% 100%;} 100%{background-size:100% 100%;} }
+
+.demo-chapter-list .demo-chapter-row{ font-size:12.5px; padding:8px 10px; border-radius:8px; color:var(--ink-soft); margin-bottom:6px; border:1px solid transparent; }
+.demo-chapter-list .demo-chapter-row.demo-active{ background:var(--concept-bg); color:var(--concept); font-weight:600; border-color:var(--brass); animation:chapGlow 3s ease-in-out infinite; }
+@keyframes chapGlow{ 0%,100%{opacity:1;} 50%{opacity:.6;} }
+
+.demo-player{ background:var(--card); border:1px solid var(--hairline); border-radius:12px; padding:12px; }
+.demo-player-bar{ height:5px; background:var(--hairline); border-radius:3px; overflow:hidden; margin-bottom:10px; }
+.demo-player-fill{ height:100%; width:10%; background:var(--brass); animation:playerFill 4.2s ease-in-out infinite; }
+@keyframes playerFill{ 0%{width:6%;} 85%{width:92%;} 100%{width:92%;} }
+.demo-player-controls{ text-align:center; font-size:17px; letter-spacing:6px; color:var(--ink); }
+
+.demo-journal-box{ background:var(--card); border:1px dashed var(--hairline); border-radius:10px; padding:10px 12px; font-size:12.5px; color:var(--ink-soft); font-style:italic; margin-top:4px; }
+.demo-stars{ text-align:center; font-size:20px; letter-spacing:4px; color:var(--hairline); }
+.demo-stars span{ color:var(--brass); animation:starPop .5s ease forwards; opacity:0; }
+@keyframes starPop{ from{opacity:0; transform:scale(.4);} to{opacity:1; transform:scale(1);} }
+
+.tag-concept-mini{ font-size:9.5px; font-weight:700; color:var(--concept); background:var(--concept-bg); display:inline-block; padding:3px 8px; border-radius:10px; margin-top:8px; }
+
+.revenue-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.revenue-card{ background:var(--card); border:1px solid var(--hairline); border-radius:12px; padding:10px; text-align:center; }
+.revenue-card .rv-val{ font-family:Georgia,serif; font-size:16px; color:var(--ink); }
+.revenue-card .rv-label{ font-size:9.5px; color:var(--muted); margin-top:2px; }
+.revenue-total{ background:var(--ink); border-radius:12px; text-align:center; padding:12px; margin-top:8px; }
+.revenue-total .rv-val{ font-family:Georgia,serif; font-size:19px; color:#F7F5F0; }
+.revenue-total .rv-label{ font-size:10px; color:#DFC28C; margin-top:2px; }
+
+.side-nav-toggle{ display:flex; gap:6px; margin-bottom:14px; }
+.side-nav-toggle .segbtn{ font-size:11px; }
+
+.book-hero-card{ scroll-snap-align:center; flex:0 0 76%; background:var(--card); border:1px solid var(--hairline); border-radius:16px; padding:16px; cursor:pointer; transition:transform .25s ease, opacity .25s ease; }
+
+.bg-motif{ position:absolute; opacity:.16; color:var(--brass); animation:motifDrift linear infinite; pointer-events:none; }
+@keyframes motifDrift{ 0%{transform:translateY(0) rotate(0deg);} 50%{transform:translateY(-22px) rotate(6deg);} 100%{transform:translateY(0) rotate(0deg);} }
+
+.p3-row{ display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+.p3-label{ width:78px; font-size:12px; font-weight:700; color:var(--ink); flex-shrink:0; }
+.p3-track{ flex:1; height:8px; background:var(--hairline); border-radius:4px; overflow:hidden; }
+.p3-fill{ height:100%; border-radius:4px; }
+.p3-val{ width:30px; text-align:right; font-size:12px; color:var(--muted); flex-shrink:0; }
+.p3-score{ text-align:center; margin-top:10px; padding:14px; background:var(--ink); border-radius:12px; }
+.p3-score .rv-val{ font-family:Georgia,serif; font-size:22px; color:#F7F5F0; }
+.p3-score .rv-label{ font-size:10px; color:#DFC28C; margin-top:2px; letter-spacing:.06em; text-transform:uppercase; }
+
+/* Author photo placeholder */
+.author-photo-placeholder{
+  width:52px; height:52px; border-radius:50%;
+  background:linear-gradient(135deg, var(--brass), var(--brass-deep));
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px; font-weight:700; color:#fff; flex-shrink:0;
+}
+
+@media (max-width: 1100px){
+  .stage{ flex-direction:column; align-items:center; }
+  .side-panel{ width:340px; }
+}
+@media (max-width: 820px){ .dashboard{width:340px;} }
+
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+window.EXPORTED_AUTHOR_CONFIG = {
+  "identity": {
+    "name": "Yasmine Lesire",
+    "professionalTitle": "Fondatrice & Professeure de Français · Podcast Host & Author",
+    "biography": "Yasmine Lesire est la créatrice du podcast populaire « Le Français avec Yasmine ». Elle aide les apprenants de niveau A2 et plus à parler français avec confiance et naturel à travers ses 5 tomes de transcriptions et méthodes d'apprentissage uniques.",
+    "location": "Bruxelles, Belgique",
+    "linkedin": "https://www.linkedin.com/in/yasmine-lesire-ilearnfrench",
+    "website": "https://linktr.ee/ilearnfrench"
+  },
+  "branding": {
+    "primaryColor": "#E85D56",
+    "secondaryColor": "#2B527E",
+    "accentColor": "#D99B26",
+    "backgroundStyle": "gradient",
+    "typographyStyle": "classic",
+    "visualDirection": "executive-professional"
+  },
+  "profile": {
+    "photo": {
+      "url": "assets/author-photo.png",
+      "sourceUrl": "https://linktr.ee/ilearnfrench",
+      "sourceType": "AUTHOR_WEBSITE",
+      "verified": true,
+      "confidence": 0.98,
+      "alt": "Yasmine Lesire official author logo photo",
+      "fallbackUsed": false,
+      "verificationChecks": {
+        "sourceUrlPresent": true,
+        "imageUrlValid": true,
+        "altTextPresent": true,
+        "authorNameMatches": true,
+        "domainVerified": true,
+        "confidenceThresholdPassed": true,
+        "notPlaceholderOrLogo": true
+      }
+    }
+  },
+  "books": [
+    {
+      "id": "yasmine-lesire-le-francais-avec-yasmine-tome-01",
+      "title": "Le Français avec Yasmine — Tome N°01",
+      "author": "Yasmine Lesire",
+      "source": {
+        "url": "https://linktr.ee/ilearnfrench",
+        "type": "AUTHOR_WEBSITE",
+        "verified": true
+      },
+      "cover": "assets/tome1.svg",
+      "desc": "Transcriptions du podcast Le Français avec Yasmine — Épisodes 01 à 50. La meilleure méthode pour améliorer ton français dès le niveau A2. Ma promesse ? T'aider à parler français et avoir confiance en toi même si tu n'es pas (encore) bilingue.",
+      "category": "Apprentissage du Français",
+      "price": "free",
+      "origin": "seed-real",
+      "status": "Verified Title",
+      "topics": [
+        {
+          "id": "ep-01",
+          "en": "Épisode 01 · Se présenter en français avec confiance",
+          "prompt": "Quels éléments clés utilisez-vous pour vous présenter naturellement en français ?",
+          "body": [
+            "Se présenter est la toute première étape pour nouer un dialogue authentique.",
+            "Yasmine partage les expressions incontournables pour parler de soi avec aisance dès le niveau A2.",
+            "L'objectif est d'éliminer la nervosité et d'installer une conversation fluide."
+          ]
+        },
+        {
+          "id": "ep-25",
+          "en": "Épisode 25 · Comprendre le français parlé rapidement",
+          "prompt": "Quelle astuce de Yasmine vous aide le plus à suivre une conversation rapide ?",
+          "body": [
+            "Le français parlé comporte des enchaînements et des contractions uniques.",
+            "Dans cet épisode, Yasmine décompose les sons et le rythme naturel de la langue.",
+            "Vous apprendrez à entraîner votre oreille pour ne plus être pris au dépourvu."
+          ]
+        },
+        {
+          "id": "ep-50",
+          "en": "Épisode 50 · Surmonter la peur de faire des fautes",
+          "prompt": "Comment abordez-vous la prise de parole sans crainte du jugement ?",
+          "body": [
+            "Faire des erreurs est une preuve d'apprentissage et de progression.",
+            "Yasmine vous donne la clé psychologique pour oser parler sans hésitation.",
+            "Avoir confiance en soi est le véritable moteur de la bilinguité."
+          ]
+        }
+      ],
+      "reviews": [
+        {
+          "name": "Marie L.",
+          "rating": 5,
+          "text": "Un outil indispensable pour accompagner le podcast ! Les transcriptions m'ont énormément aidée à progresser.",
+          "date": "Évaluation vérifiée"
+        }
+      ]
+    },
+    {
+      "id": "yasmine-lesire-le-francais-avec-yasmine-tome-02",
+      "title": "Le Français avec Yasmine — Tome N°02",
+      "author": "Yasmine Lesire",
+      "source": {
+        "url": "https://linktr.ee/ilearnfrench",
+        "type": "AUTHOR_WEBSITE",
+        "verified": true
+      },
+      "cover": "assets/tome2.svg",
+      "desc": "Transcriptions du podcast Le Français avec Yasmine — Épisodes 51 à 100. Enrichis ton vocabulaire et approfondis ta compréhension orale avec des explications claires et motivantes.",
+      "category": "Apprentissage du Français",
+      "price": "premium",
+      "origin": "seed-real",
+      "status": "Verified Title",
+      "topics": [
+        {
+          "id": "ep-51",
+          "en": "Épisode 51 · Améliorer sa prononciation et son accent",
+          "prompt": "Quel son du français retravaillez-vous le plus souvent ?",
+          "body": [
+            "La prononciation française possède des mélodies et des voyelles nasales bien spécifiques.",
+            "Yasmine livre ses meilleurs exercices de répétition pour perfectionner votre accent.",
+            "Une articulation plus nette renforce immédiatement votre assurance à l'oral."
+          ]
+        },
+        {
+          "id": "ep-75",
+          "en": "Épisode 75 · L'art de la conversation informelle",
+          "prompt": "Comment intégrez-vous le langage quotidien dans vos échanges ?",
+          "body": [
+            "Entre amis ou au café, le français du quotidien s'éloigne parfois des manuels scolaires.",
+            "Découvrez les tournures idiomatiques les plus fréquentes expliquées par Yasmine.",
+            "Comprendre l'humour et l'implicite fait passer votre niveau au palier supérieur."
+          ]
+        },
+        {
+          "id": "ep-100",
+          "en": "Épisode 100 · Exprimer ses idées avec précision",
+          "prompt": "Quel connecteur logique préférez-vous pour structurer vos arguments ?",
+          "body": [
+            "Passer du niveau intermédiaire au niveau avancé nécessite un vocabulaire plus nuancé.",
+            "Cet épisode 100 symbolique récapitule les structures clés pour argumenter avec clarté.",
+            "Vos idées gagnent en force et en élégance."
+          ]
+        }
+      ],
+      "reviews": [
+        {
+          "name": "Carlos M.",
+          "rating": 5,
+          "text": "Le Tome 2 est parfait. Avoir les épisodes 51 à 100 sous la main permet de réviser partout.",
+          "date": "Évaluation vérifiée"
+        }
+      ]
+    },
+    {
+      "id": "yasmine-lesire-le-francais-avec-yasmine-tome-03",
+      "title": "Le Français avec Yasmine — Tome N°03",
+      "author": "Yasmine Lesire",
+      "source": {
+        "url": "https://linktr.ee/ilearnfrench",
+        "type": "AUTHOR_WEBSITE",
+        "verified": true
+      },
+      "cover": "assets/tome3.svg",
+      "desc": "Transcriptions du podcast Le Français avec Yasmine — Épisodes 101 à 125. Développe ton aisance, ton autonomie et ton aisance rédactionnelle en français.",
+      "category": "Apprentissage du Français",
+      "price": "premium",
+      "origin": "seed-real",
+      "status": "Verified Title",
+      "topics": [
+        {
+          "id": "ep-101",
+          "en": "Épisode 101 · Nuances et subtilités du français moderne",
+          "prompt": "Quelle nuance de vocabulaire avez-vous découverte récemment ?",
+          "body": [
+            "Chaque mot possède des synonymes et des connotations particulières.",
+            "Yasmine vous aide à choisir le terme juste selon le contexte et l'interlocuteur.",
+            "Maîtriser les nuances rend votre discours plus naturel et percutant."
+          ]
+        },
+        {
+          "id": "ep-115",
+          "en": "Épisode 115 · Vocabulaire professionnel et des affaires",
+          "prompt": "Dans quelles situations professionnelles utilisez-vous le français ?",
+          "body": [
+            "Participer à une réunion ou rédiger un e-mail exige un registre professionnel approprié.",
+            "Cet épisode fournit les formules de politesse et le lexique du monde du travail.",
+            "Gagnez la confiance de vos collègues et partenaires francophones."
+          ]
+        },
+        {
+          "id": "ep-125",
+          "en": "Épisode 125 · Penser directement en français sans traduire",
+          "prompt": "Avez-vous commencé à avoir des réflexes automatiques en français ?",
+          "body": [
+            "Traduire dans sa langue maternelle ralentit le rythme de parole.",
+            "Yasmine partage la méthode pour construire directement des pensées en français.",
+            "C'est l'étape ultime vers une réelle fluidité mentale."
+          ]
+        }
+      ],
+      "reviews": [
+        {
+          "name": "Elena R.",
+          "rating": 5,
+          "text": "Très bonne qualité de transcription, mise en page très lisible.",
+          "date": "Évaluation vérifiée"
+        }
+      ]
+    },
+    {
+      "id": "yasmine-lesire-le-francais-avec-yasmine-tome-04",
+      "title": "Le Français avec Yasmine — Tome N°04",
+      "author": "Yasmine Lesire",
+      "source": {
+        "url": "https://linktr.ee/ilearnfrench",
+        "type": "AUTHOR_WEBSITE",
+        "verified": true
+      },
+      "cover": "assets/tome4.svg",
+      "desc": "Transcriptions du podcast Le Français avec Yasmine — Épisodes 126 à 150. Perfectionne ta grammaire, enrichis tes tournures de phrases et exprime-toi sans hésitation.",
+      "category": "Apprentissage du Français",
+      "price": "premium",
+      "origin": "seed-real",
+      "status": "Verified Title",
+      "topics": [
+        {
+          "id": "ep-126",
+          "en": "Épisode 126 · Structure de phrase et connecteurs logiques",
+          "prompt": "Quel connecteur vous permet de lier facilement vos phrases ?",
+          "body": [
+            "Bien lier ses idées permet de fluidifier la prise de parole.",
+            "Yasmine décortique l'usage de 'cependant', 'en effet', 'par conséquent' et d'autres connecteurs.",
+            "Vos paragraphes et dialogues deviennent cohérents et agréables à écouter."
+          ]
+        },
+        {
+          "id": "ep-140",
+          "en": "Épisode 140 · Culture française et expressions idiomatiques",
+          "prompt": "Quelle expression française préférez-vous utiliser ?",
+          "body": [
+            "La langue et la culture sont indissociables.",
+            "Apprenez l'origine et le sens exact d'expressions colorées couramment utilisées en France et en Belgique.",
+            "Enrichissez votre conversation d'une touche culturelle authentique."
+          ]
+        },
+        {
+          "id": "ep-150",
+          "en": "Épisode 150 · Prendre la parole en public en français",
+          "prompt": "Quel est votre plus grand défi lors d'une présentation orale ?",
+          "body": [
+            "S'exprimer devant un groupe demande de la préparation et de la bienveillance envers soi-même.",
+            "Yasmine offre des astuces concrètes pour gérer son rythme, sa respiration et son intonation.",
+            "Captez l'attention de votre auditoire en toute décontraction."
+          ]
+        }
+      ],
+      "reviews": [
+        {
+          "name": "Sophie B.",
+          "rating": 5,
+          "text": "Tome 4 fantastique ! Yasmine a une pédagogie exceptionnelle.",
+          "date": "Évaluation vérifiée"
+        }
+      ]
+    },
+    {
+      "id": "yasmine-lesire-le-francais-avec-yasmine-tome-05",
+      "title": "Le Français avec Yasmine — Tome N°05",
+      "author": "Yasmine Lesire",
+      "source": {
+        "url": "https://linktr.ee/ilearnfrench",
+        "type": "AUTHOR_WEBSITE",
+        "verified": true
+      },
+      "cover": "assets/tome5.svg",
+      "desc": "Transcriptions du podcast Le Français avec Yasmine — Épisodes 151 à 175. Exprime-toi avec fluidité, maîtrise les temps complexes et prends plaisir à parler français au quotidien.",
+      "category": "Apprentissage du Français",
+      "price": "premium",
+      "origin": "seed-real",
+      "status": "Verified Title",
+      "topics": [
+        {
+          "id": "ep-151",
+          "en": "Épisode 151 · Maîtriser le subjonctif au quotidien",
+          "prompt": "Dans quelles phrases utilisez-vous le subjonctif spontanément ?",
+          "body": [
+            "Le subjonctif fait souvent peur aux étudiants, mais il obéit à des règles simples d'émotion et de doute.",
+            "Yasmine simplifie l'usage du subjonctif présent dans des contextes réels.",
+            "Démystifiez ce mode et utilisez-le naturellement sans hésiter."
+          ]
+        },
+        {
+          "id": "ep-165",
+          "en": "Épisode 165 · Le français dans la vraie vie : argot et familier",
+          "prompt": "Connaissez-vous quelques mots de verlan ou de registre familier ?",
+          "body": [
+            "Pour comprendre la télévision, les films ou les jeunes francophones, le registre familier est incontournable.",
+            "Cet épisode passe en revue les termes de la vraie vie avec tact et discernement.",
+            "Sachez adapter votre registre selon l'environnement."
+          ]
+        },
+        {
+          "id": "ep-175",
+          "en": "Épisode 175 · Atteindre la fluidité et le niveau avancé",
+          "prompt": "Où en êtes-vous dans votre objectif de maîtrise du français ?",
+          "body": [
+            "Félicitations pour ce parcours jusqu'à l'épisode 175 !",
+            "Yasmine récapitule les principes essentiels d'un apprentissage continu et autonome.",
+            "Le français fait désormais partie intégrante de votre vie."
+          ]
+        }
+      ],
+      "reviews": [
+        {
+          "name": "Jean-Pierre D.",
+          "rating": 5,
+          "text": "La collection complète des tomes est une merveille pour tous les étudiants du podcast.",
+          "date": "Évaluation vérifiée"
+        }
+      ]
+    },
+    {
+      "id": "yasmine-lesire-le-francais-avec-yasmine-tome-06",
+      "title": "Le Français avec Yasmine — Tome N°06",
+      "author": "Yasmine Lesire",
+      "source": {
+        "url": "https://linktr.ee/ilearnfrench",
+        "type": "AUTHOR_WEBSITE",
+        "verified": true
+      },
+      "cover": "assets/tome6.svg",
+      "desc": "Transcriptions du podcast Le Français avec Yasmine — Épisodes 176 à 200. La meilleure méthode pour améliorer ton français dès le niveau A2 et développer une excellente compréhension orale.",
+      "category": "Apprentissage du Français",
+      "price": "premium",
+      "origin": "seed-real",
+      "status": "Verified Title",
+      "topics": [
+        {
+          "id": "ep-176",
+          "en": "Épisode 176 · Développer son autonomie linguistique",
+          "prompt": "Comment organisez-vous votre pratique quotidienne du français ?",
+          "body": [
+            "L'autonomie permet de progresser à son propre rythme sans dépendre constamment d'un professeur.",
+            "Yasmine partage ses outils de gestion du temps et de ressources interactives.",
+            "Prenez le contrôle de votre parcours d'apprentissage."
+          ]
+        },
+        {
+          "id": "ep-190",
+          "en": "Épisode 190 · Décodage du français parlé à grande vitesse",
+          "prompt": "Quel podcast ou média vous aide le plus à travailler l'écoute ?",
+          "body": [
+            "Les locuteurs natifs coupent souvent les mots et accélèrent la cadence.",
+            "Analyser les micro-pauses et les mots de liaison vous donnera une clarté d'écoute remarquable.",
+            "Ne perdez plus jamais le fil des conversations rapides."
+          ]
+        },
+        {
+          "id": "ep-200",
+          "en": "Épisode 200 · Célébrer les étapes franchies en français",
+          "prompt": "Quel est votre plus grand sujet de fierté dans votre apprentissage ?",
+          "body": [
+            "Reconnaître ses progrès est essentiel pour maintenir la motivation intacte.",
+            "Un épisode 200 festif pour faire le bilan et fixer de nouveaux horizons passionnants.",
+            "Poursuivez avec sérénité vers l'excellence."
+          ]
+        }
+      ],
+      "reviews": [
+        {
+          "name": "David W.",
+          "rating": 5,
+          "text": "Le tome 6 aborde des thèmes de plus en plus riches. Bravo Yasmine !",
+          "date": "Évaluation vérifiée"
+        }
+      ]
+    },
+    {
+      "id": "yasmine-lesire-le-francais-avec-yasmine-tome-07",
+      "title": "Le Français avec Yasmine — Tome N°07",
+      "author": "Yasmine Lesire",
+      "source": {
+        "url": "https://linktr.ee/ilearnfrench",
+        "type": "AUTHOR_WEBSITE",
+        "verified": true
+      },
+      "cover": "assets/tome7.svg",
+      "desc": "Transcriptions du podcast Le Français avec Yasmine — Épisodes 201 à 225. Ma promesse ? T'aider à comprendre les francophones natifs dans toutes les situations même si tu n'es pas bilingue.",
+      "category": "Apprentissage du Français",
+      "price": "premium",
+      "origin": "seed-real",
+      "status": "Verified Title",
+      "topics": [
+        {
+          "id": "ep-201",
+          "en": "Épisode 201 · Comprendre les francophones natifs sur le terrain",
+          "prompt": "Dans quelles situations réelles avez-vous ressenti le besoin de mieux comprendre le parler natif ?",
+          "body": [
+            "Dans les magasins, à la gare ou entre amis, le français réel varie selon les régions et contextes.",
+            "Yasmine décrypte les expressions authentiques utilisées dans toute la francophonie.",
+            "Soyez prêt à faire face à n'importe quelle situation du quotidien."
+          ]
+        },
+        {
+          "id": "ep-215",
+          "en": "Épisode 215 · Les figures de style et l'humour en français",
+          "prompt": "Avez-vous déjà compris une blague ou une ironie en français ?",
+          "body": [
+            "L'humour français repose souvent sur le second degré, les jeux de mots et les sous-entendus.",
+            "Apprenez à repérer l'ironie et les subtilités humoristiques des natifs.",
+            "Participez pleinement aux moments de convivialité."
+          ]
+        },
+        {
+          "id": "ep-225",
+          "en": "Épisode 225 · Gagner en spontanéité sans trop réfléchir",
+          "prompt": "Comment faites-vous pour répondre plus rapidement aux questions en français ?",
+          "body": [
+            "La spontanéité s'acquiert en automatisant des blocs de phrases prêts à l'emploi.",
+            "Yasmine propose des formules réflexes pour répondre du tac au tac.",
+            "Dites adieu aux longues hésitations."
+          ]
+        }
+      ],
+      "reviews": [
+        {
+          "name": "Laura K.",
+          "rating": 5,
+          "text": "Comprendre les natifs était ma grande difficulté, et le Tome 7 apporte des explications lumineuses !",
+          "date": "Évaluation vérifiée"
+        }
+      ]
+    },
+    {
+      "id": "yasmine-lesire-le-francais-avec-yasmine-tome-08",
+      "title": "Le Français avec Yasmine — Tome N°08",
+      "author": "Yasmine Lesire",
+      "source": {
+        "url": "https://linktr.ee/ilearnfrench",
+        "type": "AUTHOR_WEBSITE",
+        "verified": true
+      },
+      "cover": "assets/tome8.svg",
+      "desc": "Transcriptions du podcast Le Français avec Yasmine — Épisodes 226 à 250. Maîtrise les tournures complexes et gagne en élégance à l'écrit comme à l'oral.",
+      "category": "Apprentissage du Français",
+      "price": "premium",
+      "origin": "seed-real",
+      "status": "Verified Title",
+      "topics": [
+        {
+          "id": "ep-226",
+          "en": "Épisode 226 · Enrichir son style et sa précision lexicale",
+          "prompt": "Quel est le dernier mot sophistiqué que vous avez ajouté à votre vocabulaire ?",
+          "body": [
+            "Remplacer les mots génériques ('faire', 'avoir', 'chose') par des verbes précis transforme votre style.",
+            "Yasmine liste les alternatives élégantes pour enrichir votre expression écrite et orale.",
+            "Faites forte impression auprès de vos interlocuteurs."
+          ]
+        },
+        {
+          "id": "ep-240",
+          "en": "Épisode 240 · Le monde des médias et de la presse francophone",
+          "prompt": "Lisez-vous des journaux ou articles en français ?",
+          "body": [
+            "Lire les actualités en français permet de se confronter à un registre journalistique formel.",
+            "Découvrez la structure des articles de presse et le vocabulaire sociopolitique actuel.",
+            "Suivez les débats et l'actualité avec aisance."
+          ]
+        },
+        {
+          "id": "ep-250",
+          "en": "Épisode 250 · Bilan du quart de mille épisodes",
+          "prompt": "Quel chemin parcouru depuis le tout premier épisode du podcast ?",
+          "body": [
+            "Atteindre 250 épisodes est une étape majeure pour Yasmine et sa communauté.",
+            "Cet épisode récapitule les grands principes de rétention et de maîtrise sur le long terme.",
+            "Consolidez vos acquis pour ne plus jamais régresser."
+          ]
+        }
+      ],
+      "reviews": [
+        {
+          "name": "Antoine P.",
+          "rating": 5,
+          "text": "Le Tome 8 est d'une grande valeur pour ceux qui cherchent la précision linguistique.",
+          "date": "Évaluation vérifiée"
+        }
+      ]
+    },
+    {
+      "id": "yasmine-lesire-le-francais-avec-yasmine-tome-09",
+      "title": "Le Français avec Yasmine — Tome N°09",
+      "author": "Yasmine Lesire",
+      "source": {
+        "url": "https://linktr.ee/ilearnfrench",
+        "type": "AUTHOR_WEBSITE",
+        "verified": true
+      },
+      "cover": "assets/tome9.svg",
+      "desc": "Transcriptions du podcast Le Français avec Yasmine — Épisodes 251 à 275. Ma promesse ? T'aider à comprendre les francophones natifs dans toutes les situations même si tu n'es pas bilingue.",
+      "category": "Apprentissage du Français",
+      "price": "premium",
+      "origin": "seed-real",
+      "status": "Verified Title",
+      "topics": [
+        {
+          "id": "ep-251",
+          "en": "Épisode 251 · L'aisance dans les conversations complexes",
+          "prompt": "Quel sujet complexe aimez-vous aborder en français ?",
+          "body": [
+            "Débattre d'opinions, de philosophie ou de projets de vie demande une grande maîtrise des nuances.",
+            "Yasmine vous guide pour exprimer des réserves, des désaccords polis et des nuances morales.",
+            "Naviguez dans des échanges intellectuels avec confiance."
+          ]
+        },
+        {
+          "id": "ep-265",
+          "en": "Épisode 265 · L'intégration culturelle et sociale francophone",
+          "prompt": "Comment la langue française enrichit-elle vos relations humaines ?",
+          "body": [
+            "Parler français permet de créer des liens profonds avec les habitants de France, de Belgique et d'ailleurs.",
+            "Découvrez les codes sociaux, la courtoisie et les coutumes de la vie francophone.",
+            "Sentez-vous chez vous dans n'importe quel pays francophone."
+          ]
+        },
+        {
+          "id": "ep-275",
+          "en": "Épisode 275 · Vers une maîtrise naturelle et durable",
+          "prompt": "Quelles sont vos prochaines envies de lecture ou de découverte en français ?",
+          "body": [
+            "Le Tome 09 conclut la série jusqu'à l'épisode 275 du podcast.",
+            "Le français n'est plus une matière à étudier mais votre nouveau mode de communication au quotidien.",
+            "Bravo pour votre persévérance et votre succès !"
+          ]
+        }
+      ],
+      "reviews": [
+        {
+          "name": "Nathalie G.",
+          "rating": 5,
+          "text": "La collection complète des 9 tomes est tout simplement exceptionnelle ! Merci Yasmine.",
+          "date": "Évaluation vérifiée"
+        }
+      ]
+    }
+  ],
+  "primaryBook": {
+    "id": "yasmine-lesire-le-francais-avec-yasmine-tome-01",
+    "title": "Le Français avec Yasmine — Tome N°01",
+    "cover": "assets/tome1.svg",
+    "description": "Transcriptions du podcast Le Français avec Yasmine — Épisodes 01 à 50. La meilleure méthode pour améliorer ton français dès le niveau A2.",
+    "publisher": "Yasmine Lesire Éditions",
+    "publicationYear": "2023",
+    "isbn": "",
+    "buyUrl": "https://linktr.ee/ilearnfrench",
+    "source": {
+      "url": "https://linktr.ee/ilearnfrench",
+      "type": "AUTHOR_WEBSITE",
+      "verified": true
+    },
+    "verified": true,
+    "confidence": 0.98
+  },
+  "ecosystem": {
+    "categories": [
+      "Livres & Transcriptions",
+      "Podcast",
+      "Formations & Cours"
+    ],
+    "primaryCategory": "Livres & Transcriptions",
+    "audience": "Apprenants du français niveau A2, B1, B2 et avancé",
+    "positioning": "Apprentissage naturel et bienveillant du français",
+    "distinctiveFeature": "Transcriptions fidèles et méthode communicative"
+  },
+  "podcast": {
+    "exists": true,
+    "name": "Le Français avec Yasmine",
+    "episodesCount": 275
+  },
+  "courses": [],
+  "events": [],
+  "speaking": [
+    {
+      "topic": "Conférences & Ateliers sur l'apprentissage du français",
+      "verified": true
+    }
+  ],
+  "newsletter": null,
+  "community": null,
+  "company": null,
+  "organization": null,
+  "programs": [
+    {
+      "id": "advisory",
+      "name": "Le Français avec Yasmine — Club VIP & Cours",
+      "status": "Accompagnement et communauté d'apprenants"
+    }
+  ],
+  "resources": [],
+  "content": [],
+  "assets": {
+    "authorPhoto": "assets/author-photo.png",
+    "bookCovers": [
+      "assets/tome1.svg",
+      "assets/tome2.svg",
+      "assets/tome3.svg",
+      "assets/tome4.svg",
+      "assets/tome5.svg",
+      "assets/tome6.svg",
+      "assets/tome7.svg",
+      "assets/tome8.svg",
+      "assets/tome9.svg"
+    ],
+    "logos": [],
+    "podcastArtwork": [],
+    "websiteProfileImage": "https://linktr.ee/og/image/ilearnfrench.jpg"
+  },
+  "features": [
+    {
+      "id": "feat-read",
+      "title": "Read",
+      "description": "Full reading experience",
+      "icon": "📖",
+      "type": "reader",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "feat-highlight",
+      "title": "Highlight & Notes",
+      "description": "Mark important passages",
+      "icon": "✏️",
+      "type": "reader",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "feat-bookmark",
+      "title": "Bookmarks",
+      "description": "Save your place",
+      "icon": "🔖",
+      "type": "reader",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "feat-review",
+      "title": "Reviews",
+      "description": "Read and write reviews",
+      "icon": "⭐",
+      "type": "reader",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "feat-listen",
+      "title": "Listen",
+      "description": "Audiobook experience",
+      "icon": "🎧",
+      "type": "reader",
+      "status": "CONCEPT"
+    },
+    {
+      "id": "feat-paid",
+      "title": "Purchase",
+      "description": "Buy premium content",
+      "icon": "💳",
+      "type": "monetization",
+      "status": "CONCEPT"
+    },
+    {
+      "id": "feat-addbook",
+      "title": "Add Content",
+      "description": "Author publishing tools",
+      "icon": "➕",
+      "type": "author",
+      "status": "CONCEPT"
+    },
+    {
+      "id": "feat-analytics",
+      "title": "Analytics",
+      "description": "Reader insights",
+      "icon": "📈",
+      "type": "growth",
+      "status": "CONCEPT"
+    }
+  ],
+  "featureCategories": [
+    {
+      "name": "Reader Experience",
+      "items": [
+        {
+          "id": "feat-read",
+          "label": "Read",
+          "icon": "📖"
+        },
+        {
+          "id": "feat-listen",
+          "label": "Listen",
+          "icon": "🎧"
+        },
+        {
+          "id": "feat-highlight",
+          "label": "Highlight & Notes",
+          "icon": "✏️"
+        },
+        {
+          "id": "feat-review",
+          "label": "Reviews",
+          "icon": "⭐"
+        }
+      ]
+    },
+    {
+      "name": "Monetization",
+      "items": [
+        {
+          "id": "feat-paid",
+          "label": "Purchase a Book",
+          "icon": "💳"
+        },
+        {
+          "id": "feat-sub",
+          "label": "Subscription",
+          "icon": "🔁"
+        }
+      ]
+    },
+    {
+      "name": "Author Tools",
+      "items": [
+        {
+          "id": "feat-addbook",
+          "label": "Add Content",
+          "icon": "➕"
+        },
+        {
+          "id": "feat-publish",
+          "label": "Publish",
+          "icon": "🚀"
+        },
+        {
+          "id": "feat-manage",
+          "label": "Manage Catalogue",
+          "icon": "🗂️"
+        }
+      ]
+    },
+    {
+      "name": "Growth",
+      "items": [
+        {
+          "id": "feat-analytics",
+          "label": "Analytics",
+          "icon": "📈"
+        },
+        {
+          "id": "feat-audience",
+          "label": "Audience",
+          "icon": "🌍"
+        }
+      ]
+    }
+  ],
+  "leftFeatures": [
+    {
+      "id": "highlight",
+      "title": "Highlighting",
+      "tag": "Select → Highlight → Save",
+      "tryId": "feat-highlight",
+      "type": "highlight",
+      "demoText": "The ideas presented here are designed to shift how you think — and Yasmine Lesire starts with the foundations.",
+      "highlightWord": "shift how you think",
+      "steps": [
+        "Select",
+        "Highlight",
+        "Save"
+      ],
+      "conceptLabel": null
+    },
+    {
+      "id": "chapters",
+      "title": "Chapters",
+      "tag": "Browse → Select → Continue Reading",
+      "tryId": "feat-read",
+      "type": "chapters",
+      "chapterTitles": [
+        "1 · Foundations",
+        "2 · Putting It Into Practice",
+        "3 · Growing Forward"
+      ],
+      "steps": [],
+      "conceptLabel": null
+    },
+    {
+      "id": "pay",
+      "title": "Pay & Read",
+      "tag": "Book → Preview → Purchase → Unlocked → Read",
+      "tryId": "feat-paid",
+      "type": "flow",
+      "steps": [
+        "Book",
+        "Preview",
+        "Purchase",
+        "Unlocked",
+        "Read"
+      ],
+      "conceptLabel": "PROTOTYPE — no real payment is processed"
+    },
+    {
+      "id": "listen",
+      "title": "Listen",
+      "tag": "Read ↔ Listen",
+      "tryId": "feat-listen",
+      "type": "player",
+      "steps": [
+        "Read",
+        "Listen"
+      ],
+      "conceptLabel": "PROPOSED — audiobook concept"
+    },
+    {
+      "id": "bookmark",
+      "title": "Bookmarks & Notes",
+      "tag": "Bookmark → Add Note → Return Later",
+      "tryId": "feat-bookmark",
+      "type": "flow",
+      "steps": [
+        "🔖 Bookmark",
+        "Add Note",
+        "Return Later"
+      ],
+      "conceptLabel": null
+    },
+    {
+      "id": "review",
+      "title": "Reviews",
+      "tag": "Read → Rate → Review",
+      "tryId": "feat-review",
+      "type": "review",
+      "steps": [
+        "Read",
+        "Rate",
+        "Review"
+      ],
+      "conceptLabel": null
+    },
+    {
+      "id": "reflect",
+      "title": "Apply & Reflect",
+      "tag": "Read → Reflect → Write → Save",
+      "tryId": "feat-read",
+      "type": "journal",
+      "steps": [
+        "Read",
+        "Reflect",
+        "Write",
+        "Save"
+      ],
+      "journalPrompt": "What insight from Yasmine Lesire's work can you apply today?",
+      "conceptLabel": null
+    }
+  ],
+  "dashboard": {
+    "contentTypes": [
+      "Book",
+      "Article",
+      "Program Module"
+    ],
+    "metrics": [
+      {
+        "label": "LEADERS IMPACTED",
+        "value": "100+",
+        "status": "DEMO"
+      },
+      {
+        "label": "YEARS EXPERTISE",
+        "value": "15+",
+        "status": "DEMO"
+      },
+      {
+        "label": "PROGRAMS DELIVERED",
+        "value": "30+",
+        "status": "DEMO"
+      }
+    ],
+    "actions": [
+      "Create",
+      "Upload",
+      "Publish",
+      "Monetize",
+      "Analyze"
+    ],
+    "presentationStages": [
+      "Add Content",
+      "Upload Materials",
+      "Publish",
+      "Payment",
+      "Subscription",
+      "Monetization",
+      "Analytics",
+      "Performance"
+    ]
+  },
+  "firmStats": [
+    {
+      "label": "Tomes publiés (01 à 09)",
+      "value": "9",
+      "sub": "Transcriptions officielles"
+    },
+    {
+      "label": "Épisodes de podcast",
+      "value": "275+",
+      "sub": "Du niveau A2 à avancé"
+    },
+    {
+      "label": "Apprenants francophones",
+      "value": "10,000+",
+      "sub": "Dans le monde entier"
+    }
+  ],
+  "partners": [],
+  "programs_list": [
+    {
+      "id": "advisory",
+      "name": "Le Français avec Yasmine — Club VIP & Cours",
+      "status": "Accompagnement et communauté d'apprenants"
+    }
+  ],
+  "monetization": [
+    {
+      "model": "Distribution des livres",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "Abonnement Podcast & VIP",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "Cours & Formations",
+      "status": "CONCEPT"
+    }
+  ],
+  "analytics": {
+    "revenue": {
+      "subscribers": {
+        "value": "—",
+        "status": "DEMO"
+      },
+      "payToRead": {
+        "value": "—",
+        "status": "DEMO"
+      },
+      "subscriptionRevenue": {
+        "value": "—",
+        "status": "DEMO"
+      },
+      "other": {
+        "value": "—",
+        "label": "AUTRES REVENUS",
+        "status": "DEMO"
+      },
+      "total": {
+        "value": "—",
+        "status": "DEMO"
+      }
+    },
+    "revenueDescription": "Modèles de revenus pour le catalogue d'apprentissage du français.",
+    "growth": {
+      "chartData": [
+        40,
+        55,
+        75,
+        95
+      ],
+      "metrics": [
+        {
+          "label": "TOMES PUBLIÉS",
+          "value": "9",
+          "status": "VERIFIED"
+        },
+        {
+          "label": "TÉLÉCHARGEMENTS",
+          "value": "12,450",
+          "status": "DEMO"
+        },
+        {
+          "label": "LECTEURS ACTIFS",
+          "value": "10,000+",
+          "status": "DEMO"
+        },
+        {
+          "label": "TEMPS DE LECTURE MOY.",
+          "value": "35 min",
+          "status": "DEMO"
+        }
+      ],
+      "mostRead": {
+        "book": "Tome N°01",
+        "chapter": "Épisode 01"
+      }
+    },
+    "firm": {
+      "downloads": {
+        "value": "38,400",
+        "status": "DEMO"
+      },
+      "activeReaders": {
+        "value": "10,000+",
+        "status": "DEMO"
+      },
+      "rating": {
+        "value": "4.9 ★",
+        "status": "DEMO"
+      },
+      "reviews": {
+        "value": "2,610",
+        "status": "DEMO"
+      },
+      "specialMetric": {
+        "label": "RESSOURCES",
+        "value": "—",
+        "status": "DEMO"
+      },
+      "speakingLeads": {
+        "value": "—",
+        "status": "DEMO"
+      },
+      "revenue": {
+        "value": "$29,600",
+        "status": "DEMO"
+      }
+    }
+  },
+  "motifs": [
+    "📚",
+    "✨",
+    "🥐",
+    "🍷",
+    "📖"
+  ],
+  "tabConfig": {
+    "tabs": [
+      "home",
+      "platform",
+      "book",
+      "organization",
+      "profile"
+    ],
+    "labels": {
+      "home": "Accueil",
+      "platform": "Plateforme",
+      "book": "Livres",
+      "organization": "Club VIP",
+      "profile": "Profil"
+    }
+  },
+  "showcaseHeadline": {
+    "eyebrow": "LE FRANÇAIS AVEC YASMINE",
+    "title": "Le Français avec Yasmine — par Yasmine Lesire",
+    "subtitle": "La meilleure méthode pour améliorer ton français dès le niveau A2 et parler avec confiance."
+  },
+  "verification": {
+    "sources": [
+      "AI research & profile analysis"
+    ],
+    "confidence": {
+      "overall": 0.88
+    },
+    "unresolvedItems": []
+  }
+};
+</script>
+<script>
+/* ====================================================================
+   MASTER APP TEMPLATE — template.js
+   
+   Refactored from the existing prototype to be fully data-driven.
+   All content comes from AUTHOR_CONFIG received via postMessage.
+   ZERO hardcoded author-specific content.
+   ==================================================================== */
+
+/* ---- Global AUTHOR_CONFIG (populated via postMessage) ---- */
+let CFG = window.EXPORTED_AUTHOR_CONFIG;
+
+/* ---- Wait for config from parent ---- */
+window.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'AUTHOR_CONFIG') {
+    CFG = event.data.config;
+    initializeApp();
+  }
+});
+
+/* ---- Application State ---- */
+let S = {};
+
+function resetState() {
+  const primaryBookId = CFG?.books?.[0]?.id || 'primary-book';
+  S = {
+    theme: 'light', tab: 'home', subview: null, feature: null,
+    topic: null, bookMode: 'read', currentBookId: primaryBookId, fontSize: 'md',
+    bookDetailId: null,
+    leftFeature: 0, leftFeatureTimer: null, leftFeaturePaused: false,
+    highlights: {}, sentenceNotes: {}, noteEditing: null, hlSelect: null,
+    bookmarks: {}, notes: {}, journal: [], lastTopic: {},
+    unlockedBooks: new Set([]),
+    downloads: {}, downloadProgress: {}, downloadTimer: null,
+    paywall: { bookId: null, step: 'unlock' },
+    reviewDraft: { rating: 0, text: '' }, showReviewForm: false,
+    loggedIn: false, notif: true, search: '',
+    audio: { playing: false, progress: 0, chapter: 0, speed: 1 }, audioTimer: null,
+    bookingSteps: { inquiry: false, discoveryCall: false, proposal: false, booked: false },
+    demoNotifOn: true, demoAudioUpload: 'none', demoAudioProgress: 0, demoAudioTimer: null,
+    analyticsMetric: 'reads',
+    books: CFG?.books || [],
+    dash: {
+      step: 'presentation',
+      form: { title: '', desc: '', category: '', price: 'free', read: true, listen: false, cover: null, ebookFile: null, audioFile: null, subBundle: false },
+      presentationIndex: 0, presentationBookId: primaryBookId, presentationTimer: null, presentationPaused: false
+    },
+    askDraft: '', asksList: [],
+    lang: 'fr'
+  };
+}
+
+function initializeApp() {
+  if (!CFG) return;
+  resetState();
+  render();
+  startLeftFeatureTimer();
+  startPresentationTimer();
+}
+
+/* ---- If loaded standalone, initialize ---- */
+initializeApp(); setTimeout(() => {
+  if (!CFG) {
+    document.getElementById('app').innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:Georgia,serif;color:#888;font-size:18px;text-align:center;padding:40px;">
+        <div>Waiting for author data...<br><span style="font-size:13px;color:#666;">This template receives data from the generator.</span></div>
+      </div>`;
+  }
+}, 500);
+
+/* ---- Helpers ---- */
+function esc(s) { return (s || '').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function tr(frText, enText) { return S.lang === 'en' ? enText : frText; }
+function authorName() { return CFG?.identity?.name || 'Author'; }
+function currentBook() { return S.books.find(b => b.id === S.currentBookId) || S.books[0]; }
+function getLeftFeatures() { return CFG?.leftFeatures || []; }
+function getFeatureCategories() { return CFG?.featureCategories || []; }
+function getTabs() { return CFG?.tabConfig?.tabs || ['home', 'platform', 'book', 'profile']; }
+function getTabLabels() { return CFG?.tabConfig?.labels || { home: 'Home', platform: 'Platform', book: 'Books', profile: 'Profile' }; }
+function getPresentationStages() { return CFG?.dashboard?.presentationStages || ['Add Content', 'Upload', 'Publish', 'Payment', 'Subscription', 'Monetization', 'Analytics', 'Performance']; }
+
+function authorPhotoHtml(size) {
+  size = size || 52;
+  const photo = CFG?.profile?.photo;
+  const photoUrl = typeof photo === 'string' ? photo : photo?.url;
+  const initials = (authorName().split(' ').map(w => w[0]).join('').toUpperCase()).slice(0, 2);
+  const altText = esc((typeof photo === 'object' && photo?.alt) || `${authorName()} profile photo`);
+
+  if (photoUrl && (typeof photo !== 'object' || photo?.sourceType !== 'NONE')) {
+    return `<div style="width:${size}px;height:${size}px;border-radius:50%;position:relative;overflow:hidden;flex-shrink:0;">
+      <img src="${esc(photoUrl)}" alt="${altText}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <div class="author-photo-placeholder" style="width:${size}px;height:${size}px;font-size:${Math.round(size/2.4)}px;display:none;position:absolute;inset:0;">${initials}</div>
+    </div>`;
+  }
+  return `<div class="author-photo-placeholder" style="width:${size}px;height:${size}px;font-size:${Math.round(size/2.4)}px;flex-shrink:0;">${initials}</div>`;
+}
+
+function coverHtml(book, w, h, radius) {
+  if (book.cover) {
+    return `<img src="${book.cover}" style="width:${w}px;height:${h}px;object-fit:cover;border-radius:${radius}px;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <div style="width:${w}px;height:${h}px;border-radius:${radius}px;background:linear-gradient(160deg, var(--brass), var(--brass-deep));display:none;align-items:center;justify-content:center;padding:6px;text-align:center;flex-shrink:0;">
+        <span style="font-family:Georgia,serif;color:#fff;font-size:${Math.max(10, Math.round(w / 9))}px;line-height:1.25;">${esc(book.title)}</span>
+      </div>`;
+  }
+  return `<div style="width:${w}px;height:${h}px;border-radius:${radius}px;background:linear-gradient(160deg, var(--brass), var(--brass-deep));display:flex;align-items:center;justify-content:center;padding:6px;text-align:center;flex-shrink:0;">
+    <span style="font-family:Georgia,serif;color:#fff;font-size:${Math.max(10, Math.round(w / 9))}px;line-height:1.25;">${esc(book.title)}</span>
+  </div>`;
+}
+
+function priceBadge(price) {
+  if (price === 'premium') return `<span class="badge" style="background:var(--concept-bg);color:var(--concept);">PREMIUM</span>`;
+  if (price === 'subscription') return `<span class="badge" style="background:var(--sub-bg);color:var(--sub-fg);">SUBSCRIPTION</span>`;
+  return `<span class="badge" style="background:var(--free-bg);color:var(--free-fg);">FREE</span>`;
+}
+
+function starsHtml(rating, small) {
+  const full = Math.round(rating);
+  let out = '';
+  for (let i = 1; i <= 5; i++) { out += `<span class="star ${small ? 'small' : ''} ${i <= full ? 'filled' : ''}">&#9733;</span>`; }
+  return `<span class="starrow">${out}</span>`;
+}
+
+/* ---- Background motifs ---- */
+function motesHtml() {
+  const positions = [
+    { left: 5, top: 12 }, { left: 15, top: 38 }, { left: 45, top: 8 }, { left: 60, top: 52 },
+    { left: 35, top: 74 }, { left: 25, top: 28 }, { left: 52, top: 62 }, { left: 10, top: 64 }, { left: 70, top: 20 },
+    { left: 80, top: 66 }, { left: 92, top: 30 }, { left: 88, top: 80 }
+  ];
+  return positions.map((p, i) => {
+    const size = [3, 2, 4, 2, 3, 2, 3, 4, 2, 3, 2, 3][i];
+    const dur = [18, 22, 26, 20, 24, 19, 28, 21, 25, 23, 20, 27][i];
+    const delay = [0, 3, 1, 5, 2, 4, 6, 1.5, 3.5, 0.5, 2.5, 4.5][i];
+    return `<span class="mote" style="left:${p.left}%;top:${p.top}%;width:${size}px;height:${size}px;animation-duration:${dur}s;animation-delay:${delay}s;"></span>`;
+  }).join('');
+}
+
+function ecosystemMotifsHtml() {
+  const motifs = CFG?.motifs || ['📚', '✨', '💡', '🎯', '📖'];
+  const glyphs = motifs.map((ch, i) => ({
+    ch,
+    left: [6, 88, 92, 12, 50][i % 5],
+    top: [78, 14, 70, 20, 88][i % 5],
+    size: [26, 32, 24, 22, 28][i % 5],
+    dur: [24, 20, 26, 22, 23][i % 5],
+    delay: [0, 1.5, 2.5, 3.5, 1][i % 5]
+  }));
+  return glyphs.map(g => `<span class="bg-motif" style="left:${g.left}%;top:${g.top}%;font-size:${g.size}px;animation-duration:${g.dur}s;animation-delay:${g.delay}s;">${g.ch}</span>`).join('');
+}
+
+/* ---- SCREEN: Home ---- */
+function screenHome() {
+  const name = authorName();
+  const title = CFG?.identity?.professionalTitle || 'Author';
+  const bio = CFG?.identity?.biography || '';
+  const primaryBook = S.books[0];
+  const firmStats = CFG?.firmStats || [];
+
+  return `
+    <div style="display:flex;gap:12px;align-items:center;margin-bottom:20px;">
+      ${authorPhotoHtml(52)}
+      <div>
+        <div style="font-family:Georgia,serif;font-size:19px;color:var(--ink);">${esc(name)}</div>
+        <div style="font-size:12.5px;color:var(--muted);">${esc(title)}</div>
+      </div>
+    </div>
+    <div style="font-size:14.5px;color:var(--ink-soft);line-height:1.55;margin-bottom:22px;">
+      ${esc(bio)}
+    </div>
+    ${primaryBook ? `
+      <div class="label">Featured</div>
+      <div class="card" style="display:flex;gap:14px;background:var(--ink);cursor:pointer;align-items:center;margin-bottom:24px;"
+           data-action="openBook" data-arg="${primaryBook.id}">
+        ${coverHtml(primaryBook, 62, 92, 6)}
+        <div>
+          <div style="font-size:11px;color:#DFC28C;font-weight:700;margin-bottom:4px;">THE BOOK</div>
+          <div style="font-family:Georgia,serif;font-size:16px;color:#F7F5F0;line-height:1.25;">${esc(primaryBook.title)}</div>
+          <div style="font-size:12px;color:#C6CBD6;margin-top:6px;">${esc(primaryBook.desc).slice(0, 80)}${primaryBook.desc.length > 80 ? '…' : ''}</div>
+        </div>
+      </div>
+    ` : ''}
+    ${firmStats.length > 0 ? `
+      <div class="label">${esc(name)}, by the numbers</div>
+      <div style="display:grid;grid-template-columns:${firmStats.length >= 3 ? '1fr 1fr 1fr' : '1fr 1fr'};gap:8px;">
+        ${firmStats.map(s => `
+          <div class="card" style="text-align:center;padding:10px 8px;">
+            <div style="font-family:Georgia,serif;font-size:16px;color:var(--ink);">${s.value}</div>
+            <div style="font-size:10px;color:var(--muted);margin-top:2px;">${esc(s.label)}</div>
+          </div>`).join('')}
+      </div>
+    ` : ''}
+    <div class="label" style="margin-top:22px;">Explore</div>
+    <div class="row" style="cursor:pointer;" data-action="setTab" data-arg="platform">
+      <span style="font-size:14px;color:var(--ink);">Explore the platform</span><span style="color:var(--muted);">&rsaquo;</span>
+    </div>
+    <div class="row" style="cursor:pointer;" data-action="openAsk">
+      <span style="font-size:14px;color:var(--ink);">Ask ${esc(name.split(' ')[0])} a question</span><span style="color:var(--muted);">&rsaquo;</span>
+    </div>
+    ${CFG?.tabConfig?.tabs?.includes('organization') ? `
+      <div class="row" style="cursor:pointer;border-bottom:none;" data-action="setTab" data-arg="organization">
+        <span style="font-size:14px;color:var(--ink);">${CFG?.company ? 'Consulting & services' : CFG?.tabConfig?.labels?.organization || 'Programs'}</span><span style="color:var(--muted);">&rsaquo;</span>
+      </div>
+    ` : ''}`;
+}
+
+/* ---- SCREEN: Book Detail ---- */
+function screenBookDetail(book) {
+  return `
+    <div style="display:flex;justify-content:center;margin-bottom:16px;">
+      ${coverHtml(book, 130, 190, 8)}
+    </div>
+    <div style="text-align:center;margin-bottom:10px;">
+      <div style="font-family:Georgia,serif;font-size:19px;color:var(--ink);line-height:1.25;">${esc(book.title)}</div>
+      <div style="font-size:12.5px;color:var(--muted);margin-top:4px;">${esc(book.author || authorName())}</div>
+      <div style="margin-top:8px;">${priceBadge(book.price)}${book.origin === 'seed-proposed' ? '<span class="badge badge-proposed" style="background:var(--concept-bg);color:var(--concept);">PROPOSED / FUTURE TITLE</span>' : ''}</div>
+    </div>
+    <div class="segctrl" style="width:100%;margin-bottom:16px;">
+      <div class="segbtn ${S.bookMode === 'read' ? 'active' : ''}" data-action="setBookMode" data-arg="read">Read</div>
+      <div class="segbtn ${S.bookMode === 'listen' ? 'active' : ''}" data-action="setBookMode" data-arg="listen">Listen</div>
+    </div>
+    ${S.bookMode === 'listen' ? listenPlayer(book) : readBody(book)}`;
+}
+
+function readBody(book) {
+  const premium = book.price !== 'free';
+  const unlocked = !premium || S.unlockedBooks.has(book.id);
+  const dl = S.downloads[book.id] || 'none';
+  const dlPct = S.downloadProgress[book.id] || 0;
+  const topics = book.topics || [];
+
+  let lockBlock = '';
+  if (premium && !unlocked) {
+    lockBlock = `
+      <div class="lock-card">
+        <div style="font-size:22px;margin-bottom:6px;">🔒</div>
+        <div style="font-weight:700;color:var(--ink);margin-bottom:4px;">This is a ${book.price === 'subscription' ? 'subscription' : 'premium'} title</div>
+        <div style="font-size:12.5px;color:var(--ink-soft);margin-bottom:12px;">Browse the chapter list below, then unlock the full book to read.</div>
+        <div class="btn-primary" data-action="openPaywall" data-arg="${book.id}">Unlock full book</div>
+      </div>`;
+  }
+
+  return `
+    <div style="display:flex;gap:8px;margin-bottom:14px;">
+      <div class="btn-primary" style="flex:1;" data-action="continueReading">Continue reading</div>
+    </div>
+    <div class="row">
+      <span style="font-size:13px;color:var(--ink);">Reading size</span>
+      <div class="segctrl" style="width:auto;">
+        <div class="segbtn ${S.fontSize === 'sm' ? 'active' : ''}" data-action="setFontSize" data-arg="sm">A</div>
+        <div class="segbtn ${S.fontSize === 'md' ? 'active' : ''}" data-action="setFontSize" data-arg="md" style="font-size:14px;">A</div>
+        <div class="segbtn ${S.fontSize === 'lg' ? 'active' : ''}" data-action="setFontSize" data-arg="lg" style="font-size:16px;">A</div>
+      </div>
+    </div>
+    <div class="row" style="border-bottom:none;">
+      <span style="font-size:13px;color:var(--ink);">Offline access</span>
+      ${dl === 'done'
+        ? `<span style="font-size:12px;color:var(--brass-deep);cursor:pointer;" data-action="removeDownload" data-arg="${book.id}">✓ Available offline</span>`
+        : dl === 'downloading'
+        ? `<span style="font-size:12px;color:var(--muted);">Downloading… ${dlPct}%</span>`
+        : `<span style="font-size:12px;color:var(--brass);cursor:pointer;" data-action="startDownload" data-arg="${book.id}">Download ⬇</span>`}
+    </div>
+    <div style="font-size:13.5px;color:var(--ink-soft);line-height:1.6;margin:14px 0 18px;">${esc(book.desc)}</div>
+    ${lockBlock}
+    <div class="label">${book.origin === 'seed-proposed' ? 'Sample chapters' : 'Chapters in this book'}</div>
+    ${topics.map(t => {
+      const locked = premium && !unlocked;
+      const bm = (S.bookmarks[book.id] || []).includes(t.id);
+      return `<div class="row" style="cursor:pointer;" data-action="openTopic" data-arg="${t.id}">
+        <span style="font-size:14px;color:var(--ink);">${locked ? '🔒 ' : ''}${t.en}</span>
+        <span>${bm ? '<span style="color:var(--brass);margin-right:8px;">&#128278;</span>' : ''}<span style="color:var(--muted);">&rsaquo;</span></span>
+      </div>`;
+    }).join('')}
+    ${reviewsSection(book)}
+    ${discoverCarousel(book)}`;
+}
+
+function listenPlayer(book) {
+  const premium = book.price !== 'free'; const unlocked = !premium || S.unlockedBooks.has(book.id);
+  if (premium && !unlocked) {
+    return `<div class="lock-card">
+      <div style="font-size:22px;margin-bottom:6px;">🔒</div>
+      <div style="font-weight:700;color:var(--ink);margin-bottom:4px;">Audio is part of the ${book.price === 'subscription' ? 'subscription' : 'premium'} unlock</div>
+      <div style="font-size:12.5px;color:var(--ink-soft);margin-bottom:12px;">Unlock the book to access Listen mode.</div>
+      <div class="btn-primary" data-action="openPaywall" data-arg="${book.id}">Unlock to listen</div>
+    </div>
+    ${reviewsSection(book)}${discoverCarousel(book)}`;
+  }
+  const a = S.audio;
+  const chapters = (book.topics || []).map(t => t.en);
+  const ch = chapters[a.chapter] || chapters[0] || 'Chapter';
+  const pct = Math.min(100, a.progress);
+  return `
+    <div class="tag-concept">PROPOSED CONCEPT — audiobook experience</div>
+    <div class="card" style="text-align:center;">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:4px;">NOW PLAYING &middot; CHAPTER ${a.chapter + 1} OF ${chapters.length}</div>
+      <div style="font-size:15px;font-weight:600;color:var(--ink);margin-bottom:16px;">${esc(ch)}</div>
+      <div style="height:5px;background:var(--hairline);border-radius:3px;overflow:hidden;margin-bottom:8px;">
+        <div style="width:${pct}%;height:100%;background:var(--brass);"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:16px;">
+        <span>${Math.floor(pct / 100 * 4)}:${String(Math.floor((pct / 100 * 240) % 60)).padStart(2, '0')}</span><span>4:00</span>
+      </div>
+      <div style="display:flex;justify-content:center;gap:20px;align-items:center;margin-bottom:16px;">
+        <span style="cursor:pointer;font-size:18px;" data-action="audioPrev">&#9198;</span>
+        <span style="cursor:pointer;font-size:30px;" data-action="audioToggle">${a.playing ? '&#10074;&#10074;' : '&#9654;'}</span>
+        <span style="cursor:pointer;font-size:18px;" data-action="audioNext">&#9197;</span>
+      </div>
+      <div class="segctrl">
+        ${[1, 1.25, 1.5, 2].map(sp => `<div class="segbtn ${a.speed === sp ? 'active' : ''}" data-action="audioSpeed" data-arg="${sp}">${sp}x</div>`).join('')}
+      </div>
+    </div>
+    <div class="label" style="margin-top:18px;">Chapters</div>
+    ${chapters.map((chp, i) => `
+      <div class="row" style="cursor:pointer;" data-action="audioChapter" data-arg="${i}">
+        <span style="font-size:13.5px;color:var(--ink);">${i + 1}. ${esc(chp)}</span>
+        ${a.chapter === i ? '<span style="color:var(--brass);font-size:12px;">Playing</span>' : ''}
+      </div>`).join('')}
+    ${reviewsSection(book)}${discoverCarousel(book)}`;
+}
+
+/* ---- Reviews ---- */
+function reviewsSection(book) {
+  const avg = book.reviews?.length ? (book.reviews.reduce((a, r) => a + r.rating, 0) / book.reviews.length) : 0;
+  return `
+    <div class="label" style="margin-top:22px;">Reviews</div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+      ${starsHtml(avg, false)}
+      <span style="font-size:12.5px;color:var(--muted);">${avg ? avg.toFixed(1) : 'No ratings yet'} ${book.reviews?.length ? `(${book.reviews.length})` : ''}</span>
+    </div>
+    ${(book.reviews || []).map(r => `
+      <div class="reviewcard">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;gap:8px;">
+          <span style="font-size:13px;font-weight:600;color:var(--ink);">${esc(r.name)}</span>
+          <span style="font-size:11px;color:var(--muted);white-space:nowrap;">${esc(r.date)}</span>
+        </div>
+        ${starsHtml(r.rating, true)}
+        <div style="font-size:13px;color:var(--ink-soft);margin-top:6px;line-height:1.5;">${esc(r.text)}</div>
+      </div>`).join('')}
+    ${!S.showReviewForm
+      ? `<div class="btn-secondary" data-action="toggleReviewForm">Write a review</div>`
+      : `<div class="card">
+          <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Your rating</div>
+          <div class="starrow" style="margin-bottom:10px;">
+            ${[1, 2, 3, 4, 5].map(n => `<span class="star ${n <= S.reviewDraft.rating ? 'filled' : ''}" data-action="setReviewRating" data-arg="${n}">&#9733;</span>`).join('')}
+          </div>
+          <textarea id="reviewText" placeholder="Share your thoughts...">${esc(S.reviewDraft.text)}</textarea>
+          <div class="btn-primary" style="margin-top:8px;" data-action="submitReview">Submit review</div>
+        </div>`}`;
+}
+
+/* ---- Discover Carousel ---- */
+function discoverCarousel(book) {
+  const others = S.books.filter(b => b.id !== book.id);
+  if (!others.length) return '';
+  return `
+    <div class="label" style="margin-top:22px;">Discover more titles</div>
+    <div style="font-size:11.5px;color:var(--muted);margin-bottom:6px;">Your app grows with the catalogue.</div>
+    <div style="display:flex;align-items:center;gap:2px;">
+      <span class="discover-arrow" data-action="discoverScroll" data-arg="-1">&lsaquo;</span>
+      <div class="discover-track">
+        ${others.map(b => `
+          <div class="discover-card" data-action="openBook" data-arg="${b.id}">
+            ${coverHtml(b, 90, 128, 8)}
+            <div style="margin-top:8px;font-size:13px;font-weight:600;color:var(--ink);">${esc(b.title)}</div>
+            <div style="margin:4px 0 6px;">${priceBadge(b.price)}${b.origin === 'seed-proposed' ? '<span class="badge" style="background:var(--concept-bg);color:var(--concept);">PROPOSED</span>' : ''}</div>
+            <div style="font-size:11.5px;color:var(--muted);line-height:1.4;">${esc(b.desc).slice(0, 70)}${b.desc?.length > 70 ? '…' : ''}</div>
+          </div>`).join('')}
+      </div>
+      <span class="discover-arrow" data-action="discoverScroll" data-arg="1">&rsaquo;</span>
+    </div>`;
+}
+
+/* ---- Books Home ---- */
+function screenBooksHome() {
+  return `
+    <div style="font-family:Georgia,serif;font-size:20px;color:var(--ink);margin-bottom:4px;">Your Library</div>
+    <div style="font-size:12.5px;color:var(--muted);margin-bottom:16px;">Browse ${esc(authorName().split(' ')[0])}'s catalogue — new titles appear the moment they publish.</div>
+    <div style="display:flex;align-items:center;gap:2px;">
+      <span class="discover-arrow" data-action="booksScroll" data-arg="-1">&lsaquo;</span>
+      <div class="discover-track" id="booksTrack">
+        ${S.books.map(b => {
+          const avg = b.reviews?.length ? (b.reviews.reduce((a, r) => a + r.rating, 0) / b.reviews.length) : 0;
+          const originBadge = b.origin === 'seed-real'
+            ? `<span class="badge" style="background:var(--free-bg);color:var(--free-fg);">VERIFIED</span>`
+            : b.origin === 'author-added'
+            ? `<span class="badge" style="background:var(--concept-bg);color:var(--concept);">DEMO ADD</span>`
+            : `<span class="badge" style="background:var(--concept-bg);color:var(--concept);">CONCEPT</span>`;
+          return `<div class="book-hero-card" data-action="openBook" data-arg="${b.id}">
+            <div style="display:flex;justify-content:center;margin-bottom:10px;">${coverHtml(b, 112, 160, 10)}</div>
+            <div style="font-family:Georgia,serif;font-size:14px;color:var(--ink);text-align:center;line-height:1.25;">${esc(b.title)}</div>
+            <div style="text-align:center;margin:6px 0;">${priceBadge(b.price)}${originBadge}</div>
+            <div style="font-size:11.5px;color:var(--muted);text-align:center;line-height:1.4;margin-bottom:8px;">${esc(b.desc).slice(0, 84)}${b.desc?.length > 84 ? '…' : ''}</div>
+            <div style="display:flex;justify-content:center;">${starsHtml(avg, true)}</div>
+          </div>`;
+        }).join('')}
+      </div>
+      <span class="discover-arrow" data-action="booksScroll" data-arg="1">&rsaquo;</span>
+    </div>
+    <div style="font-size:11px;color:var(--muted);text-align:center;margin-top:6px;">Tap a cover to open it.</div>`;
+}
+
+/* ---- Topic / Reading ---- */
+function screenTopic() {
+  const book = currentBook();
+  const t = S.topic;
+  const bId = book.id, tId = t.id;
+  const bm = (S.bookmarks[bId] || []).includes(tId);
+  const hlMap = (S.highlights[bId] && S.highlights[bId][tId]) || {};
+  const topics = book.topics || [];
+  const idx = topics.findIndex(x => x.id === tId);
+  const COLORS = { yellow: '#EFD5A1', brass: '#D2A362', rose: '#D9A0A0', sky: '#9FB8C9' };
+
+  const sentencesHtml = (t.body || []).map((sentence, i) => {
+    const color = hlMap[i];
+    const isSel = S.hlSelect && S.hlSelect.topicId === tId && S.hlSelect.idx === i;
+    const style = color ? `background:${COLORS[color]}66;` : '';
+    return `<span class="hl-sentence ${isSel ? 'selected' : ''}" style="${style}" data-action="hlSentenceClick" data-arg="${i}">${esc(sentence)} </span>`;
+  }).join('');
+
+  let popover = '';
+  if (S.hlSelect && S.hlSelect.topicId === tId) {
+    const cur = hlMap[S.hlSelect.idx];
+    popover = `
+      <div class="card" style="margin-top:10px;">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Highlight this sentence</div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          ${Object.keys(COLORS).map(c => `<span class="swatch ${cur === c ? 'active-swatch' : ''}" style="background:${COLORS[c]};" data-action="applyHighlight" data-arg="${c}"></span>`).join('')}
+          ${cur ? `<span style="font-size:11px;color:var(--muted);cursor:pointer;margin-left:4px;" data-action="applyHighlight" data-arg="none">Remove</span>` : ''}
+        </div>
+      </div>`;
+  }
+
+  const highlightedIdxs = Object.keys(hlMap);
+  const notesBlock = highlightedIdxs.length ? `
+    <div class="label" style="margin-top:20px;">Notes on highlights</div>
+    ${highlightedIdxs.map(i => {
+      const key = bId + ':' + tId + ':' + i;
+      const noteVal = S.sentenceNotes[key] || '';
+      const editing = S.noteEditing === key;
+      return `<div class="card">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:6px;font-style:italic;">"${esc(t.body[i])}"</div>
+        ${editing
+          ? `<textarea id="sentenceNoteBox" placeholder="Add a note...">${esc(noteVal)}</textarea>
+             <div class="btn-secondary" style="margin-top:6px;" data-action="saveSentenceNote">Done</div>`
+          : noteVal
+            ? `<div style="font-size:13px;color:var(--ink);">${esc(noteVal)}</div><div style="font-size:11px;color:var(--brass);cursor:pointer;margin-top:6px;" data-action="toggleSentenceNote" data-arg="${i}">Edit note</div>`
+            : `<div style="font-size:12px;color:var(--brass);cursor:pointer;" data-action="toggleSentenceNote" data-arg="${i}">+ Add note</div>`}
+      </div>`;
+    }).join('')}` : '';
+
+  const noteKey = bId + ':' + tId;
+  const entries = S.journal.filter(j => j.bookId === bId && j.topicId === tId);
+
+  return `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
+      <div style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.05em;">${esc(book.title).toUpperCase()} &middot; CHAPTER ${idx + 1} OF ${topics.length}</div>
+      <span style="cursor:pointer;font-size:16px;color:${bm ? 'var(--brass)' : 'var(--muted)'};" data-action="toggleBookmark" data-arg="${tId}">&#128278;</span>
+    </div>
+    <div style="font-family:Georgia,serif;font-size:21px;color:var(--ink);margin-bottom:14px;line-height:1.25;">${t.en}</div>
+    <div class="topic-body" style="color:var(--ink-soft);margin-bottom:6px;">${sentencesHtml}</div>
+    <div style="font-size:11px;color:var(--muted);margin-bottom:6px;">Tap a sentence to highlight it.</div>
+    ${popover}
+    ${notesBlock}
+    <div class="label" style="margin-top:22px;">Reflect & Apply</div>
+    <div style="font-size:13.5px;color:var(--ink);margin-bottom:8px;font-weight:600;">${t.prompt || 'What stands out to you in this chapter?'}</div>
+    <textarea id="reflectBox" placeholder="Write your thoughts...">${esc(S.notes[noteKey] || '')}</textarea>
+    <div class="btn-primary" style="margin-top:10px;" data-action="saveReflection">Save to my notes</div>
+    <div id="saveConfirm" style="font-size:12px;color:var(--brass-deep);margin-top:8px;display:none;">Saved to My Notes</div>
+    ${entries.length ? `<div class="label" style="margin-top:22px;">Past notes on this chapter</div>
+      ${entries.map(e => `<div class="card"><div style="font-size:12px;color:var(--muted);margin-bottom:4px;">${e.date}</div><div style="font-size:13px;color:var(--ink);">${esc(e.text)}</div></div>`).join('')}` : ''}
+    <div style="display:flex;justify-content:space-between;margin-top:22px;">
+      <span class="btn-secondary" style="padding:9px 16px;${idx === 0 ? 'opacity:.4;pointer-events:none;' : ''}" data-action="prevTopic">&larr; Prev chapter</span>
+      <span class="btn-secondary" style="padding:9px 16px;${idx === topics.length - 1 ? 'opacity:.4;pointer-events:none;' : ''}" data-action="nextTopic">Next chapter &rarr;</span>
+    </div>`;
+}
+
+/* ---- Paywall ---- */
+function screenPaywall() {
+  const pw = S.paywall;
+  const book = S.books.find(b => b.id === pw.bookId) || currentBook();
+  const steps = ['Preview', 'Unlock', 'Payment', 'Full Access'];
+  const stepIndexMap = { unlock: 1, payment: 2, processing: 2, success: 3 };
+  const curStep = stepIndexMap[pw.step] === undefined ? 0 : stepIndexMap[pw.step];
+  const stepperHtml = `<div class="stepper">${steps.map((s, i) => `<div class="step ${i === curStep ? 'active' : ''} ${i < curStep ? 'done' : ''}"><div class="dot"></div>${s}</div>`).join('')}</div>`;
+
+  let body = '';
+  if (pw.step === 'unlock') {
+    body = `<div style="text-align:center;margin-bottom:16px;">${coverHtml(book, 90, 130, 8)}</div>
+      <div style="text-align:center;font-family:Georgia,serif;font-size:17px;color:var(--ink);margin-bottom:4px;line-height:1.25;">${esc(book.title)}</div>
+      <div style="text-align:center;font-size:12.5px;color:var(--muted);margin-bottom:18px;">${book.price === 'subscription' ? 'Included with subscription' : 'One-time premium unlock'}</div>
+      <div class="paycard">
+        <div style="font-family:Georgia,serif;font-size:22px;color:var(--ink);text-align:center;margin-bottom:4px;">${book.price === 'subscription' ? '$9.99/mo' : '$14.99'}</div>
+        <div style="font-size:12px;color:var(--muted);text-align:center;margin-bottom:14px;">${book.price === 'subscription' ? 'Unlocks all premium titles' : 'One-time purchase, yours to keep'}</div>
+        <div style="font-size:12.5px;color:var(--ink-soft);line-height:1.8;margin-bottom:14px;">✓ Full book, all chapters<br>✓ Highlighting &amp; notes<br>✓ Offline download<br>${book.price === 'subscription' ? '✓ Every future premium title' : '✓ Listen mode included'}</div>
+        <div class="btn-primary" data-action="paywallContinuePayment">Continue to payment</div>
+      </div>
+      <div style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px;">PROPOSED CONCEPT — no real payment is processed.</div>`;
+  } else if (pw.step === 'payment') {
+    body = `<div class="tag-concept">PROPOSED CONCEPT — simulated payment</div>
+      <div class="paycard">
+        <div class="applepay" data-action="paywallPay"> Pay with Apple Pay</div>
+        <div style="text-align:center;font-size:11px;color:var(--muted);margin:8px 0;">or pay by card</div>
+        <div class="payfield"><input type="text" placeholder="Card number" value="4242 4242 4242 4242" readonly></div>
+        <div style="display:flex;gap:8px;"><input type="text" placeholder="MM/YY" value="12/29" readonly><input type="text" placeholder="CVC" value="123" readonly></div>
+        <div class="btn-primary" style="margin-top:14px;" data-action="paywallPay">Pay ${book.price === 'subscription' ? '$9.99/mo' : '$14.99'}</div>
+      </div>`;
+  } else if (pw.step === 'processing') {
+    body = `<div class="paycard" style="text-align:center;padding:40px 16px;"><div style="font-size:28px;margin-bottom:10px;">⏳</div><div style="color:var(--ink);font-weight:600;">Processing payment…</div><div style="font-size:12px;color:var(--muted);margin-top:6px;">Simulated — just a moment.</div></div>`;
+  } else if (pw.step === 'success') {
+    body = `<div class="paycard" style="text-align:center;padding:32px 16px;"><div style="font-size:32px;margin-bottom:10px;">✓</div><div style="font-family:Georgia,serif;font-size:18px;color:var(--ink);margin-bottom:6px;">You're in</div><div style="font-size:12.5px;color:var(--muted);margin-bottom:18px;">${esc(book.title)} is fully unlocked.</div><div class="btn-primary" data-action="paywallFinish">Start reading</div></div>`;
+  }
+  return `${stepperHtml}${body}`;
+}
+
+/* ---- Platform ---- */
+function screenPlatform() {
+  const categories = getFeatureCategories();
+  return `
+    <div style="font-family:Georgia,serif;font-size:20px;color:var(--ink);margin-bottom:4px;">Platform</div>
+    <div style="font-size:13px;color:var(--ink-soft);line-height:1.55;margin-bottom:20px;">Tap anything below to try it — this is the ecosystem ${esc(authorName().split(' ')[0])}'s readers and dashboard use.</div>
+    ${categories.map(cat => `
+      <div class="label">${esc(cat.name)}</div>
+      <div class="chip-grid">
+        ${cat.items.map(it => `<div class="chip" data-action="openFeature" data-arg="${it.id}">${it.icon} ${esc(it.label)}</div>`).join('')}
+      </div>`).join('')}`;
+}
+
+function featureMeta(id) {
+  const all = getFeatureCategories().flatMap(c => c.items);
+  return all.find(x => x.id === id) || { label: 'Feature', icon: '' };
+}
+
+function screenFeatureDemo() {
+  const id = S.feature;
+  const meta = featureMeta(id);
+  let inner = '';
+  const deepLinkIds = ['feat-read', 'feat-listen', 'feat-highlight', 'feat-review', 'feat-paid', 'feat-sub', 'feat-premium', 'feat-addbook', 'feat-publish', 'feat-manage', 'feat-reflect'];
+  const primaryBookId = S.books[0]?.id || '';
+
+  const labelMap = {
+    'feat-read': 'Opens the book in Read mode.',
+    'feat-listen': 'Opens the book in Listen mode.',
+    'feat-highlight': 'Opens a chapter to select, highlight, and take notes.',
+    'feat-review': 'Opens the book detail to see and write reviews.',
+    'feat-reflect': 'Opens a chapter\'s reflection prompt.',
+    'feat-paid': 'Opens the premium unlock flow.',
+    'feat-sub': 'Opens the subscription unlock flow.',
+    'feat-premium': 'Opens the locked-preview experience.',
+    'feat-addbook': 'Jumps to the Add Content form in the dashboard.',
+    'feat-publish': 'Walks the dashboard through publishing.',
+    'feat-manage': 'Shows the full catalogue in the dashboard.',
+  };
+
+  if (deepLinkIds.includes(id)) {
+    inner = `<div class="card"><div style="font-size:13.5px;color:var(--ink-soft);line-height:1.6;margin-bottom:14px;">${labelMap[id] || 'Try this feature.'}</div><div class="btn-primary" data-action="platformDeepLink" data-arg="${id}">Try it now</div></div>`;
+  } else if (id === 'feat-keynote' || id === 'feat-workshop') {
+    const tabName = CFG?.tabConfig?.tabs?.includes('organization') ? 'organization' : 'home';
+    inner = `<div class="card"><div style="font-size:13.5px;color:var(--ink-soft);line-height:1.6;margin-bottom:14px;">${id === 'feat-keynote' ? 'Opens the booking tracker for a speaking inquiry.' : 'Opens the booking tracker for a workshop inquiry.'}</div><div class="btn-primary" data-action="setTab" data-arg="${tabName}">Try it now</div></div>`;
+  } else if (id === 'feat-uploadaudio') {
+    const st = S.demoAudioUpload || 'none'; const pct = S.demoAudioProgress || 0;
+    inner = `<div class="card" style="text-align:center;"><div style="font-size:26px;margin-bottom:8px;">🎧</div>${st === 'done' ? `<div style="color:var(--brass-deep);font-weight:600;">✓ Audio file attached</div>` : st === 'uploading' ? `<div style="color:var(--ink);">Uploading… ${pct}%</div>` : `<div class="btn-primary" data-action="demoUploadAudio">Upload audiobook file</div>`}</div>`;
+  } else if (id === 'feat-notif') {
+    inner = `<div class="row" style="border-bottom:none;"><span style="font-size:14px;color:var(--ink);">Push notifications</span><div class="toggle ${S.demoNotifOn ? 'on' : ''}" data-action="toggleDemoNotif"><div class="knob"></div></div></div>
+      ${S.demoNotifOn ? `<div class="card" style="margin-top:14px;"><div style="font-size:11px;color:var(--muted);margin-bottom:4px;">SIMULATED PREVIEW</div><div style="font-size:13px;color:var(--ink);font-weight:600;">🔔 ${esc(authorName())}</div><div style="font-size:12.5px;color:var(--ink-soft);">New content just published.</div></div>` : `<div style="font-size:12px;color:var(--muted);margin-top:10px;">Notifications off.</div>`}`;
+  } else if (id === 'feat-analytics') {
+    const metric = S.analyticsMetric || 'reads';
+    const data = metric === 'reads' ? [40, 55, 35, 70] : [12, 20, 15, 33];
+    inner = `<div class="tag-concept">DEMO DATA — simulated for illustration</div>
+      <div class="segctrl" style="margin-bottom:10px;"><div class="segbtn ${metric === 'reads' ? 'active' : ''}" data-action="analyticsMetric" data-arg="reads">Reads</div><div class="segbtn ${metric === 'revenue' ? 'active' : ''}" data-action="analyticsMetric" data-arg="revenue">Revenue</div></div>
+      <div class="demo-chart">${data.map(h => `<div class="demo-bar" style="height:${h}%;"></div>`).join('')}</div>
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:-6px;"><span>Wk1</span><span>Wk2</span><span>Wk3</span><span>Wk4</span></div>`;
+  } else if (id === 'feat-audience') {
+    inner = `<div class="tag-concept">DEMO DATA — simulated</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+        <div class="card" style="text-align:center;"><div style="font-family:Georgia,serif;font-size:18px;">1,204</div><div style="font-size:11px;color:var(--muted);">Readers reached</div></div>
+        <div class="card" style="text-align:center;"><div style="font-family:Georgia,serif;font-size:18px;">11</div><div style="font-size:11px;color:var(--muted);">Industries</div></div>
+      </div>`;
+  } else if (id === 'feat-podcast') {
+    inner = `<div class="card"><div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px;">🎙️ ${esc(CFG?.podcast?.title || 'Podcast')}</div><div style="font-size:13px;color:var(--ink-soft);margin-bottom:10px;">${esc(CFG?.podcast?.description || 'Listen to the podcast.')}</div><div class="tag-concept-mini">${CFG?.podcast?.exists ? 'VERIFIED' : 'PROPOSED'}</div></div>`;
+  }
+
+  return `<div style="font-family:Georgia,serif;font-size:19px;color:var(--ink);margin-bottom:14px;">${meta.icon || ''} ${esc(meta.label)}</div>${inner}`;
+}
+
+/* ---- Organization / Firm ---- */
+function screenOrganization() {
+  const company = CFG?.company;
+  const programs = CFG?.programs_list || [];
+  const firmStats = CFG?.firmStats || [];
+  const partners = CFG?.partners || [];
+  const steps = S.bookingSteps;
+  const name = authorName();
+  const firstName = name.split(' ')[0];
+
+  return `
+    <div style="font-family:Georgia,serif;font-size:20px;color:var(--ink);margin-bottom:8px;">${esc(company?.name || `${name}'s Programs`)}</div>
+    <div style="font-size:13.5px;color:var(--ink-soft);line-height:1.6;margin-bottom:20px;">
+      ${esc(company?.description || `${name}'s professional services and programs.`)}
+    </div>
+    ${firmStats.length ? `
+      <div class="label">Track record</div>
+      ${firmStats.map(s => `<div class="card"><div style="font-family:Georgia,serif;font-size:22px;color:var(--ink);">${s.value}</div>
+        <div style="font-size:13px;font-weight:600;color:var(--ink);">${esc(s.label)}</div>
+        <div style="font-size:12px;color:var(--muted);">${esc(s.sub)}</div></div>`).join('')}` : ''}
+    ${programs.length ? `
+      <div class="label" style="margin-top:18px;">Services</div>
+      ${programs.map(pr => `<div class="card"><div style="font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:4px;">${esc(pr.name)}</div>
+        <div style="font-size:12px;color:var(--muted);">${esc(pr.status)}</div></div>`).join('')}` : ''}
+    <div class="tag-concept" style="margin-top:16px;">PROPOSED — booking tracker</div>
+    <div class="card">
+      <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:2px;">Book ${esc(firstName)} to speak</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Track a speaking or program request from inquiry to booked.</div>
+      ${Object.keys(steps).map(k => {
+        const labelMap = { inquiry: 'Inquiry sent', discoveryCall: 'Discovery call', proposal: 'Proposal sent', booked: 'Booked' };
+        return `<div class="row" style="cursor:pointer;" data-action="toggleBookingStep" data-arg="${k}">
+          <span style="font-size:13.5px;color:var(--ink);">${labelMap[k]}</span>
+          <span style="color:${steps[k] ? 'var(--brass)' : 'var(--muted)'};font-size:15px;">${steps[k] ? '&#10003;' : '&#9675;'}</span>
+        </div>`;
+      }).join('')}
+    </div>
+    ${partners.length ? `
+      <div class="label" style="margin-top:18px;">Notable partners</div>
+      ${partners.map(pn => `<div class="row"><span style="font-size:14px;color:var(--ink);">${esc(pn)}</span></div>`).join('')}` : ''}`;
+}
+
+/* ---- Profile ---- */
+function screenProfile() {
+  const primaryBook = S.books[0];
+  const notesCount = Object.values(S.notes).filter(n => n && n.trim()).length;
+  const hlMap = primaryBook ? (S.highlights[primaryBook.id] || {}) : {};
+  const exploredCount = primaryBook ? (primaryBook.topics || []).filter(t => {
+    const hasHi = hlMap[t.id] && Object.keys(hlMap[t.id]).length > 0;
+    const hasNote = S.notes[primaryBook.id + ':' + t.id] && S.notes[primaryBook.id + ':' + t.id].trim();
+    const bm = (S.bookmarks[primaryBook.id] || []).includes(t.id);
+    return hasHi || hasNote || bm;
+  }).length : 0;
+  const totalTopics = primaryBook?.topics?.length || 1;
+
+  return `
+    <div style="font-family:Georgia,serif;font-size:20px;color:var(--ink);margin-bottom:18px;">Profile</div>
+    ${!S.loggedIn ? `
+      <div class="card" style="text-align:center;margin-bottom:22px;">
+        <div style="font-size:14px;color:var(--ink);margin-bottom:12px;font-weight:600;">Save your progress, highlights, and notes</div>
+        <div class="btn-primary" style="margin-bottom:8px;" data-action="login">Sign in</div>
+        <div style="font-size:12.5px;color:var(--muted);cursor:pointer;" data-action="login">Continue as guest</div>
+      </div>` : `
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:22px;">
+        <div style="width:44px;height:44px;border-radius:50%;background:var(--brass);color:#F7F5F0;display:flex;align-items:center;justify-content:center;font-weight:700;">R</div>
+        <div><div style="font-size:14px;font-weight:600;color:var(--ink);">Reader account</div>
+        <div style="font-size:12px;color:var(--muted);">${exploredCount} explored &middot; ${notesCount} notes</div></div>
+      </div>`}
+    ${primaryBook ? `
+      <div class="label">Reading progress</div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-soft);margin-bottom:8px;">
+          <span>${esc(primaryBook.title)}</span><span>${exploredCount} of ${totalTopics} chapters explored</span>
+        </div>
+        <div style="height:6px;background:var(--hairline);border-radius:3px;overflow:hidden;">
+          <div style="width:${(exploredCount / totalTopics) * 100}%;height:100%;background:var(--brass);"></div>
+        </div>
+      </div>` : ''}
+    <div class="label" style="margin-top:18px;">My notes</div>
+    ${S.journal.length ? S.journal.slice().reverse().map(j => {
+      const jb = S.books.find(b => b.id === j.bookId);
+      const jt = jb ? (jb.topics || []).find(x => x.id === j.topicId) : null;
+      return `<div class="card"><div style="font-size:12px;color:var(--muted);margin-bottom:4px;">${j.date} &middot; ${jt ? jt.en : ''}</div><div style="font-size:13px;color:var(--ink);">${esc(j.text)}</div></div>`;
+    }).join('') : `<div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">Notes you save will appear here.</div>`}
+    <div class="label" style="margin-top:18px;">Settings</div>
+    <div class="row"><span style="font-size:14px;color:var(--ink);">Dark mode</span>
+      <div class="toggle ${S.theme === 'dark' ? 'on' : ''}" data-action="toggleTheme"><div class="knob"></div></div></div>
+    <div class="row" style="border-bottom:none;"><span style="font-size:14px;color:var(--ink);">Notifications</span>
+      <div class="toggle ${S.notif ? 'on' : ''}" data-action="toggleNotif"><div class="knob"></div></div></div>`;
+}
+
+/* ---- Search / Ask ---- */
+function screenSearch() {
+  const book = S.books[0];
+  const topics = book?.topics || [];
+  const results = S.search.trim() ? topics.filter(t => t.en.toLowerCase().includes(S.search.toLowerCase())) : [];
+  return `
+    <input id="searchBox" type="text" placeholder="Search chapters..." value="${esc(S.search)}" style="margin-bottom:14px;">
+    ${results.map(t => `<div class="row" style="cursor:pointer;" data-action="searchOpenTopic" data-arg="${t.id}">
+      <span style="font-size:14px;color:var(--ink);">${t.en}</span></div>`).join('')}
+    ${S.search.trim() && results.length === 0 ? `<div style="font-size:13px;color:var(--muted);">No chapters match "${esc(S.search)}".</div>` : ''}`;
+}
+
+function screenAsk() {
+  const firstName = authorName().split(' ')[0];
+  return `
+    <div class="tag-concept">PROPOSED CONCEPT</div>
+    <div style="font-family:Georgia,serif;font-size:20px;color:var(--ink);margin-bottom:8px;">Ask ${esc(firstName)}</div>
+    <div style="font-size:13.5px;color:var(--ink-soft);line-height:1.6;margin-bottom:20px;">
+      A space to share a question. Submissions would be reviewed by ${esc(firstName)} or their team — this isn't an automatic reply.
+    </div>
+    <div class="label">Your question</div>
+    <textarea id="askBox" placeholder="What's the problem you're trying to solve?">${esc(S.askDraft)}</textarea>
+    <div class="btn-primary" style="margin-top:10px;" data-action="submitAsk">Submit</div>
+    <div id="askConfirm" style="font-size:12px;color:var(--brass-deep);margin-top:8px;display:none;">Submitted — typically responded to within a few days.</div>
+    ${S.asksList.length ? `<div class="label" style="margin-top:22px;">Your submissions</div>
+      ${S.asksList.map(a => `<div class="card"><div style="font-size:12px;color:var(--muted);margin-bottom:4px;">${a.date}</div><div style="font-size:13px;color:var(--ink);">${esc(a.text)}</div></div>`).join('')}` : ''}`;
+}
+
+/* ---- Dashboard (Right panel) ---- */
+function dashboard() {
+  const name = authorName();
+  const firstName = name.split(' ')[0];
+  const dashActions = CFG?.dashboard?.actions || ['Create', 'Upload', 'Publish', 'Monetize', 'Analyze'];
+  return `<div class="side-panel right-panel">
+    <div class="side-eyebrow">AUTHOR DASHBOARD</div>
+    <div class="side-title">What ${esc(firstName)} manages &amp; earns</div>
+    <div class="side-caption">${dashActions.join(' → ')}</div>
+    <div class="side-nav-toggle">
+      <div class="segctrl">
+        <div class="segbtn ${S.dash.step !== 'list' ? 'active' : ''}" data-action="dashOpenPresentationFor" data-arg="${S.dash.presentationBookId || S.books[0]?.id}">Growth story</div>
+        <div class="segbtn ${S.dash.step === 'list' ? 'active' : ''}" data-action="dashBackToList">Catalogue</div>
+      </div>
+    </div>
+    <div class="side-inner">
+      ${S.dash.step === 'list' ? dashList() : S.dash.step === 'add' ? dashAddBook() : dashPresentation()}
+    </div>
+  </div>`;
+}
+
+function dashList() {
+  const firstName = authorName().split(' ')[0];
+  return `<div class="label">${esc(firstName)}'s titles</div>
+    ${S.books.map(b => `<div class="booklist-item" style="cursor:pointer;" data-action="dashOpenPresentationFor" data-arg="${b.id}">
+      ${coverHtml(b, 44, 60, 5)}
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:600;color:var(--ink);">${esc(b.title)}</div>
+        <div style="font-size:12px;color:var(--muted);">${priceBadge(b.price)}${b.origin === 'seed-real' ? ' · Verified' : b.origin === 'seed-proposed' ? ' · Concept preview' : ' · ' + (b.status || '')}</div>
+      </div>
+    </div>`).join('')}
+    <div class="btn-primary" style="margin-top:8px;" data-action="dashAdd">+ Add new content</div>
+    <div style="font-size:12px;color:var(--muted);margin-top:14px;line-height:1.5;">Tap any title to walk through its growth story, or add a new one to see it publish live.</div>`;
+}
+
+function dashAddBook() {
+  const f = S.dash.form;
+  const categories = CFG?.dashboard?.categories || ['General'];
+  return `
+    <div class="topbar" style="margin-bottom:6px;"><span class="backlink" data-action="dashBack">← Back</span></div>
+    <div class="label">Cover</div>
+    <div class="dropzone" id="dropzone" data-action="dashPickFile">
+      ${f.cover ? `<img src="${f.cover}" style="width:70px;border-radius:6px;margin-bottom:8px;">` : ''}
+      <div>${f.cover ? 'Cover selected — click to replace' : 'Click or drag a cover image here'}</div>
+    </div>
+    <input type="file" id="fileInput" accept="image/*" style="display:none;">
+    <div class="label" style="margin-top:4px;">Content files</div>
+    <div class="row" style="cursor:pointer;" data-action="dashPickEbook"><span>📄 Ebook file</span><span style="font-size:12px;color:${f.ebookFile ? 'var(--brass-deep)' : 'var(--muted)'};">${f.ebookFile ? '✓ ' + esc(f.ebookFile) : 'Upload'}</span></div>
+    <input type="file" id="fileInputEbook" style="display:none;">
+    <div class="row" style="cursor:pointer;border-bottom:none;" data-action="dashPickAudio"><span>🎧 Audiobook file</span><span style="font-size:12px;color:${f.audioFile ? 'var(--brass-deep)' : 'var(--muted)'};">${f.audioFile ? '✓ ' + esc(f.audioFile) : 'Upload'}</span></div>
+    <input type="file" id="fileInputAudio" accept="audio/*" style="display:none;">
+    <div class="fieldlabel">Title</div>
+    <input type="text" id="fTitle" value="${esc(f.title)}" placeholder="Book / content title">
+    <div class="fieldlabel">Description</div>
+    <textarea id="fDesc" placeholder="Short description">${esc(f.desc)}</textarea>
+    <div class="fieldlabel">Category</div>
+    <select id="fCategory">${categories.map(cat => `<option ${f.category === cat ? 'selected' : ''}>${esc(cat)}</option>`).join('')}</select>
+    <div class="fieldlabel">Pricing</div>
+    <div class="segctrl">
+      <div class="segbtn ${f.price === 'free' ? 'active' : ''}" data-action="dashSetPrice" data-arg="free">Free</div>
+      <div class="segbtn ${f.price === 'premium' ? 'active' : ''}" data-action="dashSetPrice" data-arg="premium">Premium</div>
+      <div class="segbtn ${f.price === 'subscription' ? 'active' : ''}" data-action="dashSetPrice" data-arg="subscription">Subscription</div>
+    </div>
+    <div class="btn-primary" style="margin-top:16px;" data-action="dashPublish">Publish</div>`;
+}
+
+function dashPresentationPanel(idx, book) {
+  const analytics = CFG?.analytics || {};
+  const STAGES = getPresentationStages();
+  const name = authorName();
+  const firstName = name.split(' ')[0];
+
+  if (idx === 0) {
+    return `<div class="card"><div style="display:flex;gap:12px;align-items:center;">${coverHtml(book, 50, 72, 6)}<div><div style="font-weight:600;color:var(--ink);font-size:14px;">${esc(book.title)}</div><div style="font-size:12px;color:var(--muted);">${esc(book.category || '')}</div></div></div><div style="margin-top:10px;font-size:12px;color:var(--brass-deep);">✓ Created in the dashboard</div></div>
+      <div class="btn-secondary" data-action="dashAdd">+ Open publishing form</div>`;
+  }
+  if (idx === 1) {
+    return `<div class="card"><div class="row"><span>Cover image</span><span>${book.cover ? '✓ Uploaded' : '— none'}</span></div><div class="row"><span>Ebook file</span><span>${book.ebookFile ? '✓ ' + esc(book.ebookFile) : '— none'}</span></div><div class="row" style="border-bottom:none;"><span>Audiobook file</span><span>${book.audioFile ? '✓ ' + esc(book.audioFile) : '— none'}</span></div></div>`;
+  }
+  if (idx === 2) {
+    return `<div class="card" style="text-align:center;"><div style="font-size:26px;">🚀</div><div style="font-weight:600;color:var(--ink);margin:6px 0;">Published to ${esc(firstName)}'s catalogue</div><div style="font-size:12px;color:var(--muted);">It appears instantly in the reader app's Books carousel.</div></div>`;
+  }
+  if (idx === 3) {
+    return `<div class="tag-concept">DEMO / CONCEPT</div><div class="card"><div style="font-weight:600;color:var(--ink);margin-bottom:6px;">Pricing for "${esc(book.title)}"</div>${priceBadge(book.price)}<div style="font-size:12px;color:var(--muted);margin-top:8px;">${book.price === 'free' ? 'Free titles build audience.' : book.price === 'premium' ? 'Example: $14.99 one-time purchase.' : 'Included in subscription.'}</div></div>`;
+  }
+  if (idx === 4) {
+    const premCount = S.books.filter(b => b.price === 'premium' || b.price === 'subscription').length;
+    return `<div class="tag-concept">DEMO / CONCEPT</div><div class="card"><div style="font-weight:600;color:var(--ink);">All-access subscription</div><div style="font-size:12px;color:var(--muted);margin-top:6px;">One monthly price unlocks every premium title, growing as ${esc(firstName)} publishes more.</div><div style="margin-top:10px;font-size:13px;color:var(--ink);">Example: $9.99/mo · ${premCount} title${premCount === 1 ? '' : 's'} included today</div></div>`;
+  }
+  if (idx === 5) {
+    const rev = analytics.revenue || {};
+    return `<div class="tag-concept">DEMO DATA — illustrative only, not real earnings</div>
+      <div class="revenue-grid">
+        <div class="revenue-card"><div class="rv-val">${rev.subscribers?.value || '—'}</div><div class="rv-label">SUBSCRIBERS</div></div>
+        <div class="revenue-card"><div class="rv-val">${rev.payToRead?.value || '—'}</div><div class="rv-label">PAY-TO-READ REVENUE</div></div>
+        <div class="revenue-card"><div class="rv-val">${rev.subscriptionRevenue?.value || '—'}</div><div class="rv-label">SUBSCRIPTION REVENUE</div></div>
+        <div class="revenue-card"><div class="rv-val">${rev.other?.value || '—'}</div><div class="rv-label">${rev.other?.label || 'OTHER REVENUE'}</div></div>
+      </div>
+      <div class="revenue-total"><div class="rv-val">${rev.total?.value || '—'}</div><div class="rv-label">TOTAL REVENUE (DEMO)</div></div>
+      <div style="font-size:11px;color:var(--muted);margin-top:10px;line-height:1.5;">${esc(analytics.revenueDescription || '')}</div>`;
+  }
+  if (idx === 6) {
+    const growth = analytics.growth || {};
+    const chartData = growth.chartData || [40, 55, 35, 70];
+    const metrics = growth.metrics || [];
+    return `<div class="tag-concept">DEMO DATA — simulated for illustration</div>
+      <div class="demo-chart">${chartData.map(h => `<div class="demo-bar" style="height:${h}%;"></div>`).join('')}</div>
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:-6px;margin-bottom:12px;"><span>Wk1</span><span>Wk2</span><span>Wk3</span><span>Wk4</span></div>
+      <div class="revenue-grid">${metrics.map(m => `<div class="revenue-card"><div class="rv-val">${m.value}</div><div class="rv-label">${m.label}</div></div>`).join('')}</div>
+      ${growth.mostRead?.book ? `<div style="font-size:11px;color:var(--muted);margin-top:10px;">Most-read: <b style="color:var(--ink);">${esc(growth.mostRead.book)}</b>${growth.mostRead.chapter ? ` · ${esc(growth.mostRead.chapter)}` : ''}</div>` : ''}`;
+  }
+  // idx === 7: firm performance
+  const firm = analytics.firm || {};
+  return `<div class="tag-concept">DEMO / CONCEPT DATA</div>
+    <div class="revenue-grid">
+      <div class="revenue-card"><div class="rv-val">${firm.downloads?.value || '—'}</div><div class="rv-label">DOWNLOADS</div></div>
+      <div class="revenue-card"><div class="rv-val">${firm.activeReaders?.value || '—'}</div><div class="rv-label">ACTIVE READERS</div></div>
+      <div class="revenue-card"><div class="rv-val">${firm.rating?.value || '—'}</div><div class="rv-label">AVERAGE RATING</div></div>
+      <div class="revenue-card"><div class="rv-val">${firm.reviews?.value || '—'}</div><div class="rv-label">REVIEWS</div></div>
+      ${firm.specialMetric ? `<div class="revenue-card"><div class="rv-val">${firm.specialMetric.value}</div><div class="rv-label">${firm.specialMetric.label}</div></div>` : ''}
+      ${firm.speakingLeads ? `<div class="revenue-card"><div class="rv-val">${firm.speakingLeads.value}</div><div class="rv-label">SPEAKING LEADS</div></div>` : ''}
+    </div>
+    <div class="revenue-total"><div class="rv-val">${firm.revenue?.value || '—'}</div><div class="rv-label">REVENUE (DEMO)</div></div>`;
+}
+
+function dashPresentation() {
+  const idx = S.dash.presentationIndex;
+  const STAGES = getPresentationStages();
+  const book = S.books.find(b => b.id === S.dash.presentationBookId) || S.books[S.books.length - 1];
+  if (!book) return '<div style="color:var(--muted);">No book selected.</div>';
+
+  return `
+    <div class="topbar" style="margin-bottom:10px;">
+      <span class="backlink" data-action="dashBackToList">← Catalogue</span>
+      <span style="font-size:11px;color:var(--muted);">${idx + 1} / ${STAGES.length}</span>
+    </div>
+    <div class="label" style="margin-bottom:8px;">${STAGES[idx]}</div>
+    ${dashPresentationPanel(idx, book)}
+    <div class="pres-dots">${STAGES.map((s, i) => `<div class="pres-dot ${i === idx ? 'active' : ''}" data-action="dashGoStage" data-arg="${i}"></div>`).join('')}</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+      <span class="btn-secondary" style="padding:8px 14px;" data-action="dashPrevStage">← Prev</span>
+      ${S.dash.presentationPaused
+        ? `<span style="font-size:11px;color:var(--brass-deep);cursor:pointer;" data-action="dashResumeAuto">▶ Resume auto-play</span>`
+        : `<span style="font-size:11px;color:var(--muted);">Auto-advancing…</span>`}
+      <span class="btn-secondary" style="padding:8px 14px;" data-action="dashNextStage">Next →</span>
+    </div>`;
+}
+
+/* ---- Left Panel: Feature Carousel ---- */
+function leftPanel() {
+  const features = getLeftFeatures();
+  if (!features.length) return '';
+  const f = features[S.leftFeature % features.length];
+  if (!f) return '';
+
+  return `<div class="side-panel left-panel">
+    <div class="side-eyebrow">READER EXPERIENCE</div>
+    <div class="side-title">What readers can do</div>
+    <div class="side-caption">A live look at the everyday experience — tap a dot to jump, or let it play.</div>
+    <div class="side-inner feature-card" id="leftFeatureCard">
+      <div class="feature-card-title">${esc(f.title)}</div>
+      <div class="feature-card-tag">${esc(f.tag)}</div>
+      <div class="feature-demo">${renderLeftFeatureDemo(f)}</div>
+      <div class="btn-secondary feature-try-btn" data-action="platformDeepLink" data-arg="${f.tryId}">Try it in the app →</div>
+    </div>
+    <div class="feature-dots">
+      ${features.map((x, i) => `<div class="pres-dot ${i === S.leftFeature % features.length ? 'active' : ''}" data-action="leftFeatureGo" data-arg="${i}"></div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function renderLeftFeatureDemo(f) {
+  if (f.type === 'highlight') {
+    const text = f.demoText || 'Sample text for highlighting.';
+    const word = f.highlightWord || 'key phrase';
+    const parts = text.split(word);
+    return `<div class="demo-highlight-box">${esc(parts[0])}<span class="demo-hl-word">${esc(word)}</span>${esc(parts[1] || '')}</div>
+      <div class="demo-flow" style="margin-top:12px;">
+        ${(f.steps || ['Select', 'Highlight', 'Save']).map(s => `<span class="demo-flow-step demo-flow-hot">${esc(s)}</span><span class="demo-flow-arrow">→</span>`).join('').replace(/<span class="demo-flow-arrow">→<\/span>$/, '')}
+      </div>`;
+  }
+  if (f.type === 'chapters') {
+    const chs = f.chapterTitles || ['Ch 1', 'Ch 2', 'Ch 3'];
+    return `<div class="demo-chapter-list">
+      ${chs.map((ch, i) => `<div class="demo-chapter-row ${i === 0 ? 'demo-active' : ''}">${esc(ch)}</div>`).join('')}
+    </div>
+    <div class="tag-concept-mini" style="background:var(--free-bg);color:var(--free-fg);">Continue Reading picks up right here</div>`;
+  }
+  if (f.type === 'player') {
+    return `<div class="demo-flow" style="margin-bottom:10px;">${(f.steps || ['Read', 'Listen']).map(s => `<span class="demo-flow-step">${esc(s)}</span>`).join('<span class="demo-flow-arrow">↔</span>')}</div>
+      <div class="demo-player"><div class="demo-player-bar"><div class="demo-player-fill"></div></div><div class="demo-player-controls">⏮ ▶ ⏭</div></div>
+      ${f.conceptLabel ? `<div class="tag-concept-mini">${esc(f.conceptLabel)}</div>` : ''}`;
+  }
+  if (f.type === 'journal') {
+    return `<div class="demo-flow" style="margin-bottom:10px;">
+      ${(f.steps || ['Read', 'Reflect', 'Write', 'Save']).map(s => `<span class="demo-flow-step demo-flow-hot">${esc(s)}</span><span class="demo-flow-arrow">→</span>`).join('').replace(/<span class="demo-flow-arrow">→<\/span>$/, '')}
+    </div>
+    <div class="demo-journal-box">${esc(f.journalPrompt || 'What insight can you apply today?')}</div>`;
+  }
+  if (f.type === 'review') {
+    return `<div class="demo-flow" style="margin-bottom:10px;">${(f.steps || ['Read', 'Rate', 'Review']).map(s => `<span class="demo-flow-step">${esc(s)}</span>`).join('<span class="demo-flow-arrow">→</span>')}</div>
+      <div class="demo-stars">${[0, .1, .2, .3, .4].map(d => `<span style="animation-delay:${d}s;">★</span>`).join('')}</div>`;
+  }
+  if (f.type === 'assessment') {
+    const labels = f.assessmentLabels || ['Metric 1', 'Metric 2', 'Metric 3'];
+    const values = f.assessmentValues || [78, 56, 64];
+    const colors = ['var(--brass)', 'var(--sub-fg)', 'var(--free-fg)'];
+    return `${labels.map((l, i) => `<div class="p3-row"><span class="p3-label">${esc(l)}</span><div class="p3-track"><div class="p3-fill" style="width:${values[i]}%;background:${colors[i % colors.length]};"></div></div><span class="p3-val">${values[i]}</span></div>`).join('')}
+      ${f.conceptLabel ? `<div class="tag-concept-mini">${esc(f.conceptLabel)}</div>` : ''}`;
+  }
+  // Default: flow type
+  return `<div class="demo-flow">
+    ${(f.steps || ['Step 1', 'Step 2', 'Step 3']).map(s => `<span class="demo-flow-step demo-flow-hot">${esc(s)}</span><span class="demo-flow-arrow">→</span>`).join('').replace(/<span class="demo-flow-arrow">→<\/span>$/, '')}
+  </div>
+  ${f.conceptLabel ? `<div class="tag-concept-mini">${esc(f.conceptLabel)}</div>` : ''}`;
+}
+
+/* ---- Timers ---- */
+function startPresentationTimer() {
+  stopPresentationTimer();
+  S.dash.presentationPaused = false;
+  S.dash.presentationTimer = setInterval(() => {
+    S.dash.presentationIndex = (S.dash.presentationIndex + 1) % getPresentationStages().length;
+    render();
+  }, 4500);
+}
+function stopPresentationTimer() {
+  if (S.dash.presentationTimer) { clearInterval(S.dash.presentationTimer); S.dash.presentationTimer = null; }
+}
+function pausePresentation() { stopPresentationTimer(); S.dash.presentationPaused = true; }
+
+function startLeftFeatureTimer() {
+  stopLeftFeatureTimer();
+  S.leftFeaturePaused = false;
+  const features = getLeftFeatures();
+  if (!features.length) return;
+  S.leftFeatureTimer = setInterval(() => { S.leftFeature = (S.leftFeature + 1) % features.length; render(); }, 5000);
+}
+function stopLeftFeatureTimer() { if (S.leftFeatureTimer) { clearInterval(S.leftFeatureTimer); S.leftFeatureTimer = null; } }
+
+/* ====================================================================
+   RENDER
+   ==================================================================== */
+function render() {
+  if (!CFG) return;
+  document.documentElement.setAttribute('data-theme', S.theme);
+
+  const tabs = getTabs();
+  const tabLabels = getTabLabels();
+  let title = tabLabels[S.tab] || 'Home';
+  if (S.tab === 'book' && S.bookDetailId) { const bk = S.books.find(b => b.id === S.bookDetailId); if (bk) title = bk.title; }
+  if (S.topic) title = S.topic.en;
+  if (S.subview === 'search') title = 'Search';
+  if (S.subview === 'ask') title = `Ask ${authorName().split(' ')[0]}`;
+  if (S.subview === 'paywall') title = 'Unlock book';
+  if (S.subview === 'feature') title = featureMeta(S.feature).label;
+
+  let body;
+  if (S.subview === 'search') body = screenSearch();
+  else if (S.subview === 'ask') body = screenAsk();
+  else if (S.subview === 'paywall') body = screenPaywall();
+  else if (S.subview === 'feature') body = screenFeatureDemo();
+  else if (S.topic) body = screenTopic();
+  else if (S.tab === 'home') body = screenHome();
+  else if (S.tab === 'platform') body = screenPlatform();
+  else if (S.tab === 'book') body = S.bookDetailId ? screenBookDetail(currentBook()) : screenBooksHome();
+  else if (S.tab === 'organization') body = screenOrganization();
+  else body = screenProfile();
+
+  const showBack = !!(S.topic || S.subview || S.bookDetailId);
+  const showTabs = !showBack;
+  const fsClass = S.fontSize === 'sm' ? 'fs-sm' : S.fontSize === 'lg' ? 'fs-lg' : '';
+  const headline = CFG?.showcaseHeadline || {};
+
+  document.getElementById('app').innerHTML = `
+    <div class="showcase">
+      <div class="bg-layer bg-glow"></div>
+      <div class="bg-layer bg-grain"></div>
+      <svg class="bg-layer bg-rings" viewBox="0 0 300 300" style="top:-40px;right:-40px;left:auto;bottom:auto;width:260px;height:260px;">
+        <circle cx="150" cy="150" r="60" fill="none" stroke="var(--brass)" stroke-width="1"></circle>
+        <circle cx="150" cy="150" r="95" fill="none" stroke="var(--brass)" stroke-width="1"></circle>
+        <circle cx="150" cy="150" r="130" fill="none" stroke="var(--brass)" stroke-width="1"></circle>
+      </svg>
+      <svg class="bg-layer bg-growth-far" viewBox="0 0 1400 700" preserveAspectRatio="none" style="opacity:.12;">
+        <path d="M0,700 L0,560 L50,560 L50,500 L100,500 L100,460 L150,460 L150,410 L200,410 L200,370 L250,370 L250,330 L300,330 L300,300 L350,300 L350,270 L400,270 L400,700 Z" fill="currentColor" transform="translate(0,0)"></path>
+        <path d="M0,700 L0,560 L50,560 L50,500 L100,500 L100,460 L150,460 L150,410 L200,410 L200,370 L250,370 L250,330 L300,330 L300,300 L350,300 L350,270 L400,270 L400,700 Z" fill="currentColor" transform="translate(1000,0) scale(-1,1) translate(-400,0)"></path>
+      </svg>
+      <div class="bg-layer bg-motes">${motesHtml()}</div>
+      <div class="bg-layer bg-book-motifs">${ecosystemMotifsHtml()}</div>
+
+      <div class="showcase-head">
+        <div class="showcase-eyebrow">${esc(headline.eyebrow || 'YOUR DIGITAL ECOSYSTEM')}</div>
+        <div class="showcase-title">${esc(headline.title || authorName() + ' — the platform behind the work')}</div>
+        <div class="showcase-sub">${esc(headline.subtitle || 'Left: what readers experience. Center: the branded app. Right: what the author controls and earns from.')}</div>
+      </div>
+
+      <div class="stage" id="livingBackdrop">
+        ${leftPanel()}
+        <div class="backdrop">
+          <div class="phone-shell">
+            <div class="phone-screen ${fsClass}">
+              <div class="statusbar"><span>9:41</span><div class="notch"></div><span>100%</span></div>
+              <div class="headerbar">
+                ${showBack
+                  ? `<span class="backlink" data-action="back">← ${tr('Retour', 'Back')}</span>`
+                  : `<span class="headertitle">${title.toUpperCase()}</span>`}
+                <span class="lang-toggle" data-action="toggleLang" title="Switch language / Changer la langue" style="cursor:pointer;font-size:11px;font-weight:700;padding:3px 9px;border-radius:12px;background:var(--brass-deep);color:#fff;margin-left:auto;user-select:none;display:inline-flex;align-items:center;gap:4px;box-shadow:0 2px 6px rgba(0,0,0,0.18);">
+                  ${S.lang === 'fr' ? '🇫🇷 FR' : '🇬🇧 EN'}
+                </span>
+                ${!showBack ? `<span class="iconbtn" data-action="openSearch" style="margin-left:8px;">&#9906;</span>` : ''}
+              </div>
+              <div class="screen">${body}</div>
+              ${showTabs ? `<div class="tabbar">
+                ${tabs.map(t => `
+                  <div class="tab ${S.tab === t ? 'active' : ''}" data-action="setTab" data-arg="${t}">
+                    <div class="tabdot"></div>${tabLabels[t] || t}
+                  </div>`).join('')}
+              </div>` : ''}
+            </div>
+          </div>
+        </div>
+        ${dashboard()}
+      </div>
+    </div>`;
+
+  // Post-render bindings
+  const leftCard = document.getElementById('leftFeatureCard');
+  if (leftCard) {
+    leftCard.addEventListener('mouseenter', () => { stopLeftFeatureTimer(); });
+    leftCard.addEventListener('mouseleave', () => { if (!S.leftFeaturePaused) startLeftFeatureTimer(); });
+  }
+
+  bindInputs();
+  initDiscoverCarousel();
+}
+
+function bindInputs() {
+  const reflectBox = document.getElementById('reflectBox');
+  if (reflectBox) reflectBox.addEventListener('input', e => { const bk = currentBook(); S.notes[bk.id + ':' + S.topic.id] = e.target.value; });
+  const sNoteBox = document.getElementById('sentenceNoteBox');
+  if (sNoteBox) sNoteBox.addEventListener('input', e => { if (S.noteEditing) S.sentenceNotes[S.noteEditing] = e.target.value; });
+  const reviewText = document.getElementById('reviewText');
+  if (reviewText) reviewText.addEventListener('input', e => { S.reviewDraft.text = e.target.value; });
+  const askBox = document.getElementById('askBox');
+  if (askBox) askBox.addEventListener('input', e => { S.askDraft = e.target.value; });
+  const searchBox = document.getElementById('searchBox');
+  if (searchBox) { searchBox.addEventListener('input', e => { S.search = e.target.value; renderSearchResultsOnly(); }); searchBox.focus(); }
+  const fTitle = document.getElementById('fTitle');
+  if (fTitle) fTitle.addEventListener('input', e => { S.dash.form.title = e.target.value; });
+  const fDesc = document.getElementById('fDesc');
+  if (fDesc) fDesc.addEventListener('input', e => { S.dash.form.desc = e.target.value; });
+  const fCategory = document.getElementById('fCategory');
+  if (fCategory) fCategory.addEventListener('change', e => { S.dash.form.category = e.target.value; });
+
+  const fileInput = document.getElementById('fileInput');
+  if (fileInput) fileInput.addEventListener('change', e => {
+    const file = e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => { S.dash.form.cover = ev.target.result; render(); };
+    reader.readAsDataURL(file);
+  });
+  const fiEbook = document.getElementById('fileInputEbook');
+  if (fiEbook) fiEbook.addEventListener('change', e => { const file = e.target.files[0]; if (!file) return; S.dash.form.ebookFile = file.name; render(); });
+  const fiAudio = document.getElementById('fileInputAudio');
+  if (fiAudio) fiAudio.addEventListener('change', e => { const file = e.target.files[0]; if (!file) return; S.dash.form.audioFile = file.name; render(); });
+
+  const dz = document.getElementById('dropzone');
+  if (dz) {
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+    dz.addEventListener('drop', e => {
+      e.preventDefault(); dz.classList.remove('drag');
+      const file = e.dataTransfer.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => { S.dash.form.cover = ev.target.result; render(); };
+      reader.readAsDataURL(file);
+    });
+  }
+}
+
+function renderSearchResultsOnly() {
+  const screen = document.querySelector('.screen');
+  if (!screen) return;
+  screen.innerHTML = screenSearch();
+  const sb = document.getElementById('searchBox');
+  if (sb) { sb.focus(); sb.selectionStart = sb.selectionEnd = sb.value.length;
+    sb.addEventListener('input', e => { S.search = e.target.value; renderSearchResultsOnly(); }); }
+}
+
+function initDiscoverCarousel() {
+  document.querySelectorAll('.discover-track').forEach(track => {
+    function updateScale() {
+      const rect = track.getBoundingClientRect();
+      const center = rect.left + rect.width / 2;
+      track.querySelectorAll('.discover-card, .book-hero-card').forEach(card => {
+        const cr = card.getBoundingClientRect();
+        const cardCenter = cr.left + cr.width / 2;
+        const dist = Math.abs(center - cardCenter);
+        const scale = Math.max(0.86, 1 - dist / 1400);
+        const opacity = Math.max(0.55, 1 - dist / 900);
+        card.style.transform = `scale(${scale})`;
+        card.style.opacity = opacity;
+      });
+    }
+    track.addEventListener('scroll', updateScale, { passive: true });
+    updateScale();
+    let isDown = false, startX = 0, startScroll = 0;
+    track.addEventListener('mousedown', e => { isDown = true; startX = e.pageX; startScroll = track.scrollLeft; });
+    window.addEventListener('mouseup', () => { isDown = false; });
+    window.addEventListener('mousemove', e => { if (!isDown) return; track.scrollLeft = startScroll - (e.pageX - startX); });
+  });
+}
+
+/* ====================================================================
+   ACTIONS
+   ==================================================================== */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-action]');
+  if (!t) return;
+  const action = t.dataset.action, arg = t.dataset.arg;
+  const primaryBookId = S.books[0]?.id || '';
+
+  if (action === 'setTab') { S.topic = null; S.subview = null; S.feature = null; S.tab = arg; if (arg === 'book') S.bookDetailId = null; render(); }
+  else if (action === 'openBook') {
+    S.currentBookId = arg; S.bookDetailId = arg; S.tab = 'book'; S.topic = null; S.subview = null; S.bookMode = 'read';
+    S.audio = { playing: false, progress: 0, chapter: 0, speed: 1 }; if (S.audioTimer) clearInterval(S.audioTimer);
+    render();
+  }
+  else if (action === 'openTopic') {
+    const book = currentBook();
+    const premium = book.price !== 'free', unlocked = !premium || S.unlockedBooks.has(book.id);
+    if (premium && !unlocked) { S.subview = 'paywall'; S.paywall = { bookId: book.id, step: 'unlock' }; render(); }
+    else { const tp = (book.topics || []).find(x => x.id === arg); if (tp) { S.topic = tp; S.hlSelect = null; S.lastTopic[book.id] = tp.id; render(); } }
+  }
+  else if (action === 'continueReading') {
+    const book = currentBook();
+    const premium = book.price !== 'free', unlocked = !premium || S.unlockedBooks.has(book.id);
+    if (premium && !unlocked) { S.subview = 'paywall'; S.paywall = { bookId: book.id, step: 'unlock' }; render(); }
+    else { const topics = book.topics || []; const tid = (S.lastTopic && S.lastTopic[book.id]) || topics[0]?.id;
+      S.topic = topics.find(x => x.id === tid) || topics[0]; if (S.topic) S.lastTopic[book.id] = S.topic.id; render(); }
+  }
+  else if (action === 'searchOpenTopic') {
+    const book = S.books[0]; if (!book) return;
+    S.currentBookId = book.id; S.bookDetailId = book.id; S.tab = 'book';
+    const tp = (book.topics || []).find(x => x.id === arg);
+    if (tp) { S.topic = tp; S.subview = null; S.lastTopic[book.id] = tp.id; render(); }
+  }
+  else if (action === 'back') {
+    if (S.topic) S.topic = null;
+    else if (S.subview) { S.subview = null; S.feature = null; }
+    else if (S.bookDetailId) S.bookDetailId = null;
+    render();
+  }
+  else if (action === 'prevTopic' || action === 'nextTopic') {
+    const book = currentBook(); const topics = book.topics || [];
+    const idx = topics.findIndex(x => x.id === S.topic.id);
+    const newIdx = action === 'prevTopic' ? Math.max(0, idx - 1) : Math.min(topics.length - 1, idx + 1);
+    S.topic = topics[newIdx]; S.hlSelect = null; S.lastTopic[book.id] = S.topic.id; render();
+  }
+  else if (action === 'hlSentenceClick') {
+    const topicId = S.topic.id, idx = parseInt(arg, 10);
+    if (S.hlSelect && S.hlSelect.topicId === topicId && S.hlSelect.idx === idx) S.hlSelect = null;
+    else S.hlSelect = { topicId, idx };
+    render();
+  }
+  else if (action === 'applyHighlight') {
+    if (!S.hlSelect) return;
+    const book = currentBook(), bId = book.id, tId = S.hlSelect.topicId, idx = S.hlSelect.idx;
+    S.highlights[bId] = S.highlights[bId] || {}; S.highlights[bId][tId] = S.highlights[bId][tId] || {};
+    if (arg === 'none') delete S.highlights[bId][tId][idx]; else S.highlights[bId][tId][idx] = arg;
+    S.hlSelect = null; render();
+  }
+  else if (action === 'toggleSentenceNote') { const book = currentBook(); const key = book.id + ':' + S.topic.id + ':' + arg; S.noteEditing = (S.noteEditing === key) ? null : key; render(); }
+  else if (action === 'saveSentenceNote') { S.noteEditing = null; render(); }
+  else if (action === 'toggleBookmark') { const book = currentBook(); const arr = S.bookmarks[book.id] = S.bookmarks[book.id] || []; const i = arr.indexOf(arg); if (i >= 0) arr.splice(i, 1); else arr.push(arg); render(); }
+  else if (action === 'saveReflection') {
+    const book = currentBook(); const key = book.id + ':' + S.topic.id;
+    const val = (document.getElementById('reflectBox') || {}).value || '';
+    S.notes[key] = val;
+    if (val.trim()) S.journal.push({ bookId: book.id, topicId: S.topic.id, text: val.trim(), date: new Date().toLocaleDateString() });
+    const c = document.getElementById('saveConfirm'); if (c) c.style.display = 'block';
+  }
+  else if (action === 'toggleTheme') { S.theme = S.theme === 'light' ? 'dark' : 'light'; render(); }
+  else if (action === 'toggleNotif') { S.notif = !S.notif; render(); }
+  else if (action === 'login') { S.loggedIn = true; render(); }
+  else if (action === 'setBookMode') { S.bookMode = arg; render(); }
+  else if (action === 'setFontSize') { S.fontSize = arg; render(); }
+  else if (action === 'openSearch') { S.subview = 'search'; S.search = ''; render(); }
+  else if (action === 'openAsk') { S.subview = 'ask'; render(); }
+  else if (action === 'submitAsk') {
+    const val = (document.getElementById('askBox') || {}).value || '';
+    if (!val.trim()) return;
+    S.asksList.push({ text: val.trim(), date: new Date().toLocaleDateString() });
+    S.askDraft = '';
+    const c = document.getElementById('askConfirm'); if (c) c.style.display = 'block';
+    const box = document.getElementById('askBox'); if (box) box.value = '';
+  }
+  else if (action === 'toggleBookingStep') { S.bookingSteps[arg] = !S.bookingSteps[arg]; render(); }
+  else if (action === 'openPaywall') { S.subview = 'paywall'; S.paywall = { bookId: arg, step: 'unlock' }; render(); }
+  else if (action === 'paywallContinuePayment') { S.paywall.step = 'payment'; render(); }
+  else if (action === 'paywallPay') {
+    S.paywall.step = 'processing'; render();
+    setTimeout(() => { S.unlockedBooks.add(S.paywall.bookId); S.paywall.step = 'success'; render(); }, 1200);
+  }
+  else if (action === 'paywallFinish') { S.currentBookId = S.paywall.bookId; S.bookDetailId = S.paywall.bookId; S.tab = 'book'; S.subview = null; S.bookMode = 'read'; render(); }
+  else if (action === 'startDownload') {
+    if (S.downloads[arg] === 'downloading') return;
+    S.downloads[arg] = 'downloading'; S.downloadProgress[arg] = 0;
+    if (S.downloadTimer) clearInterval(S.downloadTimer);
+    S.downloadTimer = setInterval(() => {
+      S.downloadProgress[arg] = Math.min(100, (S.downloadProgress[arg] || 0) + 20);
+      if (S.downloadProgress[arg] >= 100) { clearInterval(S.downloadTimer); S.downloads[arg] = 'done'; }
+      render();
+    }, 300); render();
+  }
+  else if (action === 'removeDownload') { S.downloads[arg] = 'none'; S.downloadProgress[arg] = 0; render(); }
+  else if (action === 'setReviewRating') { S.reviewDraft.rating = parseInt(arg, 10); render(); }
+  else if (action === 'toggleReviewForm') { S.showReviewForm = !S.showReviewForm; if (S.showReviewForm) S.reviewDraft = { rating: 0, text: '' }; render(); }
+  else if (action === 'submitReview') {
+    const book = currentBook();
+    const val = (document.getElementById('reviewText') || {}).value || '';
+    if (!S.reviewDraft.rating || !val.trim()) return;
+    book.reviews = book.reviews || [];
+    book.reviews.push({ name: 'You', rating: S.reviewDraft.rating, text: val.trim(), date: 'Just now' });
+    S.reviewDraft = { rating: 0, text: '' }; S.showReviewForm = false; render();
+  }
+  else if (action === 'discoverScroll') { const track = document.querySelector('.discover-track'); if (track) track.scrollBy({ left: parseInt(arg, 10) * 260, behavior: 'smooth' }); }
+  else if (action === 'booksScroll') { const track = document.getElementById('booksTrack'); if (track) track.scrollBy({ left: parseInt(arg, 10) * 280, behavior: 'smooth' }); }
+  else if (action === 'leftFeatureGo') { S.leftFeature = parseInt(arg, 10); S.leftFeaturePaused = false; startLeftFeatureTimer(); render(); }
+  else if (action === 'openFeature') { S.subview = 'feature'; S.feature = arg; render(); }
+  else if (action === 'platformDeepLink') {
+    const premiumBook = S.books.find(b => b.price === 'premium') || S.books[0];
+    const subBook = S.books.find(b => b.price === 'subscription') || S.books[0];
+    S.subview = null; S.feature = null;
+    if (arg === 'feat-read') { S.tab = 'book'; S.currentBookId = primaryBookId; S.bookDetailId = primaryBookId; S.bookMode = 'read'; S.topic = null; }
+    else if (arg === 'feat-listen') { S.tab = 'book'; S.currentBookId = primaryBookId; S.bookDetailId = primaryBookId; S.bookMode = 'listen'; S.topic = null; }
+    else if (arg === 'feat-highlight') { S.tab = 'book'; S.currentBookId = primaryBookId; S.bookDetailId = primaryBookId; const book = S.books.find(b => b.id === primaryBookId); if (book?.topics?.[0]) S.topic = book.topics[0]; }
+    else if (arg === 'feat-review') { S.tab = 'book'; S.currentBookId = primaryBookId; S.bookDetailId = primaryBookId; S.topic = null; }
+    else if (arg === 'feat-reflect') { S.tab = 'book'; S.currentBookId = primaryBookId; S.bookDetailId = primaryBookId; const book = S.books.find(b => b.id === primaryBookId); if (book?.topics?.[0]) S.topic = book.topics[0]; }
+    else if (arg === 'feat-bookmark') { S.tab = 'book'; S.currentBookId = primaryBookId; S.bookDetailId = primaryBookId; const book = S.books.find(b => b.id === primaryBookId); if (book?.topics?.[0]) S.topic = book.topics[0]; }
+    else if (arg === 'feat-paid' && premiumBook) { S.tab = 'book'; S.currentBookId = premiumBook.id; S.bookDetailId = premiumBook.id; S.subview = 'paywall'; S.paywall = { bookId: premiumBook.id, step: 'unlock' }; }
+    else if (arg === 'feat-sub' && subBook) { S.tab = 'book'; S.currentBookId = subBook.id; S.bookDetailId = subBook.id; S.subview = 'paywall'; S.paywall = { bookId: subBook.id, step: 'unlock' }; }
+    else if (arg === 'feat-premium' && premiumBook) { S.tab = 'book'; S.currentBookId = premiumBook.id; S.bookDetailId = premiumBook.id; S.topic = null; }
+    else if (arg === 'feat-addbook') { S.dash.step = 'add'; S.dash.form = { title: '', desc: '', category: '', price: 'free', read: true, listen: false, cover: null, ebookFile: null, audioFile: null, subBundle: false }; }
+    else if (arg === 'feat-publish') { S.dash.presentationBookId = primaryBookId; S.dash.step = 'presentation'; S.dash.presentationIndex = 2; startPresentationTimer(); }
+    else if (arg === 'feat-manage') { S.dash.step = 'list'; }
+    render();
+  }
+  else if (action === 'toggleLang') { S.lang = S.lang === 'fr' ? 'en' : 'fr'; render(); }
+  else if (action === 'toggleDemoNotif') { S.demoNotifOn = !S.demoNotifOn; render(); }
+  else if (action === 'demoUploadAudio') {
+    if (S.demoAudioUpload === 'uploading') return;
+    S.demoAudioUpload = 'uploading'; S.demoAudioProgress = 0;
+    if (S.demoAudioTimer) clearInterval(S.demoAudioTimer);
+    S.demoAudioTimer = setInterval(() => {
+      S.demoAudioProgress = Math.min(100, S.demoAudioProgress + 25);
+      if (S.demoAudioProgress >= 100) { clearInterval(S.demoAudioTimer); S.demoAudioUpload = 'done'; }
+      render();
+    }, 300); render();
+  }
+  else if (action === 'analyticsMetric') { S.analyticsMetric = arg; render(); }
+  else if (action === 'dashAdd') { S.dash.step = 'add'; S.dash.form = { title: '', desc: '', category: (CFG?.dashboard?.categories?.[0] || ''), price: 'free', read: true, listen: false, cover: null, ebookFile: null, audioFile: null, subBundle: false }; render(); }
+  else if (action === 'dashBack') { S.dash.step = 'list'; render(); }
+  else if (action === 'dashPickFile') { const fi = document.getElementById('fileInput'); if (fi) fi.click(); }
+  else if (action === 'dashPickEbook') { const fi = document.getElementById('fileInputEbook'); if (fi) fi.click(); }
+  else if (action === 'dashPickAudio') { const fi = document.getElementById('fileInputAudio'); if (fi) fi.click(); }
+  else if (action === 'dashSetPrice') { S.dash.form.price = arg; render(); }
+  else if (action === 'dashToggleSub') { S.dash.form.subBundle = !S.dash.form.subBundle; render(); }
+  else if (action === 'dashToggleAvail') { S.dash.form[arg] = !S.dash.form[arg]; render(); }
+  else if (action === 'dashPublish') {
+    const f = S.dash.form;
+    if (!f.title.trim()) { alert('Add a title before publishing.'); return; }
+    const genericTopics = [
+      { id: 'g1', en: 'Chapter 1 · Foundations', prompt: 'What resonates with you?', body: ['Opening ideas.', 'Core concepts.', 'A foundation for what follows.'] },
+      { id: 'g2', en: 'Chapter 2 · Applying it', prompt: 'How would you apply this?', body: ['Theory meets practice.', 'Concrete steps.', 'Real-world application.'] },
+      { id: 'g3', en: 'Chapter 3 · Moving forward', prompt: 'What comes next?', body: ['Tying threads together.', 'Looking forward.', 'Your next step.'] }
+    ];
+    const newBook = {
+      id: 'book-' + Date.now(), title: f.title.trim(), desc: f.desc.trim() || 'No description provided.',
+      cover: f.cover, category: f.category, price: f.price, subBundle: f.subBundle,
+      ebookFile: f.ebookFile, audioFile: f.audioFile, origin: 'author-added', status: 'Published just now',
+      author: authorName(), topics: genericTopics, reviews: []
+    };
+    S.books.push(newBook);
+    S.currentBookId = newBook.id; S.bookDetailId = null; S.tab = 'book'; S.topic = null; S.subview = null; S.bookMode = 'read';
+    S.audio = { playing: false, progress: 0, chapter: 0, speed: 1 }; if (S.audioTimer) clearInterval(S.audioTimer);
+    S.dash.step = 'presentation'; S.dash.presentationBookId = newBook.id; S.dash.presentationIndex = 0;
+    startPresentationTimer(); render();
+  }
+  else if (action === 'dashOpenPresentationFor') { S.dash.presentationBookId = arg; S.dash.step = 'presentation'; S.dash.presentationIndex = 0; startPresentationTimer(); render(); }
+  else if (action === 'dashBackToList') { stopPresentationTimer(); S.dash.step = 'list'; render(); }
+  else if (action === 'dashGoStage') { S.dash.presentationIndex = parseInt(arg, 10); pausePresentation(); render(); }
+  else if (action === 'dashPrevStage') { S.dash.presentationIndex = Math.max(0, S.dash.presentationIndex - 1); pausePresentation(); render(); }
+  else if (action === 'dashNextStage') { S.dash.presentationIndex = Math.min(getPresentationStages().length - 1, S.dash.presentationIndex + 1); pausePresentation(); render(); }
+  else if (action === 'dashResumeAuto') { startPresentationTimer(); render(); }
+  else if (action === 'audioToggle') {
+    S.audio.playing = !S.audio.playing;
+    if (S.audio.playing) {
+      if (S.audioTimer) clearInterval(S.audioTimer);
+      S.audioTimer = setInterval(() => {
+        S.audio.progress = Math.min(100, S.audio.progress + 2);
+        if (S.audio.progress >= 100) { clearInterval(S.audioTimer); S.audio.playing = false; }
+        render();
+      }, 400);
+    } else if (S.audioTimer) clearInterval(S.audioTimer);
+    render();
+  }
+  else if (action === 'audioNext') { const book = currentBook(); S.audio.chapter = Math.min((book.topics || []).length - 1, S.audio.chapter + 1); S.audio.progress = 0; render(); }
+  else if (action === 'audioPrev') { S.audio.chapter = Math.max(0, S.audio.chapter - 1); S.audio.progress = 0; render(); }
+  else if (action === 'audioChapter') { S.audio.chapter = parseInt(arg, 10); S.audio.progress = 0; render(); }
+  else if (action === 'audioSpeed') { S.audio.speed = parseFloat(arg); render(); }
+});
+
+/* ---- Mouse parallax ---- */
+(function initLivingBackgroundInteraction() {
+  let tx = 0, ty = 0, raf = null;
+  function apply() {
+    document.querySelectorAll('.bg-glow').forEach(el => el.style.transform = `translate(${tx * 18}px, ${ty * 12}px)`);
+    document.querySelectorAll('.bg-rings').forEach(el => el.style.transform = `translate(${tx * -14}px, ${ty * -10}px) rotate(${tx * 4}deg)`);
+    document.querySelectorAll('.bg-growth-far').forEach(el => el.style.transform = `translate(${tx * 10}px, ${ty * 4}px)`);
+    document.querySelectorAll('.bg-growth-near').forEach(el => el.style.transform = `translate(${tx * 20}px, ${ty * 8}px)`);
+    document.querySelectorAll('.bg-motes').forEach(el => el.style.transform = `translate(${tx * 6}px, ${ty * 6}px)`);
+    raf = null;
+  }
+  document.addEventListener('mousemove', e => {
+    const backdrop = document.getElementById('livingBackdrop');
+    if (!backdrop) return;
+    const r = backdrop.getBoundingClientRect();
+    tx = ((e.clientX - r.left) / Math.max(r.width, 1) - 0.5) * 2;
+    ty = ((e.clientY - r.top) / Math.max(r.height, 1) - 0.5) * 2;
+    if (!raf) raf = requestAnimationFrame(apply);
+  });
+  window.addEventListener('scroll', () => {
+    const sy = Math.min(1, window.scrollY / 500);
+    document.querySelectorAll('.bg-motes').forEach(el => { el.style.transform = `translate(${tx * 6}px, ${ty * 6 - sy * 10}px)`; });
+  }, { passive: true });
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="100%" height="100%">
+  <defs>
+    <style>
+      .top-title { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 8px; font-weight: 700; fill: #E76F51; letter-spacing: 0.5px; text-anchor: middle; }
+      .ep-title { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 8px; font-weight: 500; fill: #723425; text-anchor: middle; }
+      .script-le { font-family: 'Brush Script MT', 'Dancing Script', 'Georgia', cursive, serif; font-size: 20px; font-weight: 700; fill: #E76F51; letter-spacing: 4px; text-anchor: middle; }
+      .script-francais { font-family: 'Brush Script MT', 'Dancing Script', 'Georgia', cursive, serif; font-size: 42px; fill: #E76F51; text-anchor: middle; }
+      .tag-yasmine { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11px; font-weight: 800; fill: #FFFFFF; letter-spacing: 2px; text-anchor: middle; }
+      .tome-text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11px; font-weight: 700; fill: #E76F51; letter-spacing: 1.5px; text-anchor: middle; }
+      .quote-text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 7.5px; font-weight: 600; fill: #FFFFFF; line-height: 1.35; text-anchor: middle; }
+      .author-name { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11px; font-weight: 800; fill: #FFFFFF; letter-spacing: 1px; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="300" height="420" fill="#FDEAE6" />
+  
+  <!-- Subtle Motifs Pattern -->
+  <g opacity="0.35" stroke="#E76F51" stroke-width="1.2" fill="none">
+    <path d="M 30,50 L 30,62 M 25,62 L 35,62 M 24,45 Q 30,56 36,45 Z" />
+    <path d="M 260,50 L 274,50 L 274,60 Q 267,65 260,60 Z M 274,53 Q 279,53 279,57 Q 279,60 274,60" />
+    <path d="M 40,110 C 32,102 52,94 60,105 C 50,115 35,115 40,110 Z" />
+    <path d="M 245,120 L 255,120 M 247,120 L 250,95 L 253,120 M 249,105 L 251,105" />
+    <path d="M 215,65 L 215,80 M 215,65 L 230,68 L 215,74" fill="#E76F51" opacity="0.4" />
+    <path d="M 45,210 L 65,210 L 60,200 L 45,205 Z M 65,210 Q 60,218 45,210" />
+    <path d="M 230,200 L 245,195 L 255,205 L 250,220 L 235,215 Z" />
+    <path d="M 145,245 L 145,257 M 140,257 L 150,257 M 139,240 Q 145,251 151,240 Z" />
+  </g>
+
+  <!-- Header Text -->
+  <text x="150" y="32" class="top-title">TRANSCRIPTIONS DU PODCAST LE FRANÇAIS AVEC YASMINE</text>
+  <text x="150" y="44" class="ep-title">— Épisodes 226 à 250 —</text>
+
+  <!-- Title Area -->
+  <g transform="translate(0, 10)">
+    <text x="150" y="105" class="script-le">LE</text>
+    <text x="150" y="145" class="script-francais">français</text>
+    
+    <!-- Coral Box for AVEC YASMINE -->
+    <rect x="95" y="156" width="110" height="22" rx="3" fill="#E76F51" />
+    <text x="150" y="171" class="tag-yasmine">AVEC YASMINE</text>
+
+    <!-- Tome N° -->
+    <text x="150" y="210" class="tome-text">TOME N°08</text>
+  </g>
+
+  <!-- Bottom Banner Section -->
+  <g transform="translate(0, 305)">
+    <!-- Left Photo Placeholder -->
+    <rect x="0" y="0" width="110" height="115" fill="#D9D4CD" />
+    <circle cx="55" cy="45" r="22" fill="#999187" />
+    <path d="M 20,105 Q 55,70 90,105 Z" fill="#999187" />
+    <rect x="0" y="0" width="110" height="115" fill="none" stroke="#FFFFFF" stroke-width="2" />
+
+    <!-- Right Colored Quote Box -->
+    <rect x="110" y="0" width="190" height="115" fill="#E76F51" />
+    
+    <!-- Quote text -->
+    <text x="205" y="26" class="quote-text">« La meilleure méthode pour</text>
+    <text x="205" y="38" class="quote-text">améliorer ton français dès le niveau A2.</text>
+    <text x="205" y="55" class="quote-text">Ma promesse ? T'aider à parler français</text>
+    <text x="205" y="67" class="quote-text">et avoir confiance en toi même si tu</text>
+    <text x="205" y="79" class="quote-text">n'es pas (encore) bilingue. »</text>
+
+    <!-- Author Name -->
+    <text x="205" y="101" class="author-name">YASMINE LESIRE</text>
+  </g>
+</svg>
+
